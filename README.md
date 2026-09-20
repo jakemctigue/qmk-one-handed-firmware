@@ -1,13 +1,13 @@
 # QMK One-Handed Firmware
 
-Custom QMK firmware for the **Sofle Choc** split keyboard, configured for **left-half-only one-handed use** with the **Maltron-B** letter layout. Built for a **Pro Micro RP2040** controller.
+Custom QMK firmware for the **Sofle Choc** split keyboard, configured for **left-half-only one-handed use** with a **frequency-optimized** letter layout. Built for a **Pro Micro RP2040** controller.
 
 ## Overview
 
 This firmware turns a single Sofle Choc half into a fully functional keyboard through:
 
 - **7 layers** — BASE, NUM, SYM, NAV, CFG, CAT, GAME
-- **32 combos** — two-key chords producing letters, symbols, operators, and editing commands
+- **32 combos** — two-key chords producing punctuation, symbols, operators, and editing commands
 - **Tap dance** — 12 entries on the GAME layer (single tap = key, double tap = F-key)
 - **SOCD** — last-input-priority for gaming (W/S, A/D, Q/E pairs)
 - **Cat-lock** — hold Ctrl+Alt+Shift for 500ms to lock all keys (pet-proof)
@@ -45,9 +45,9 @@ All source files live in [`keymap/`](keymap/):
 
 ## Layer Maps
 
-### Layer 0 — BASE (Maltron-B)
+### Layer 0 — BASE (Frequency-Optimized)
 
-The default typing layer with the Maltron-B letter layout. All 32 combos fire from this layer.
+The default typing layer with all 26 letters on physical keys, arranged by English frequency. Home row (S-T-H-E-I-O) carries the highest-frequency letters with T-H-E as an inward roll. Row 3 has home-row mods (GUI, ALT, CTL, SFT). All 32 combos fire from this layer.
 
 ![BASE Layer](docs/layers/base_layer.svg)
 
@@ -151,13 +151,13 @@ RGB: Gradient purple base with burnt-yellow WASD, burnt-orange ring, ice-white n
 
 32 two-key combos fire exclusively from the BASE layer (`COMBO_ONLY_FROM_LAYER = 0`). Categories:
 
-| Category | Color | Examples |
-|----------|-------|---------|
-| Letters | Green | B+D→H, Y+U→J, P+K→Q, etc. |
-| Editing | Yellow | E+D→Backspace, I+O→Delete, W+E→Esc |
-| Utility | Cyan | R+T→Tab, S+D→Enter, A+S→CapsLock |
-| Brackets | Orange | G+H→`(`, H+J→`)` |
-| Operators | Pink | M+N→`-`, N+B→`=`, V+B→`\` |
+| Category | Color | Count | Examples |
+|----------|-------|-------|---------|
+| Punctuation | Green | 10 | S+T→`.`, T+H→`,`, H+E→`'`, N+R→`!`, R+D→`?` |
+| Editing | Cyan | 5 | N+D→Tab, N+U→Esc, S+E→Del, P+R→Caps, D+L→SelAll |
+| Clipboard | Red | 4 | F+Y→Undo, Y+G→Copy, M+Y→Paste, F+G→Cut |
+| Brackets | Orange | 4 | V+K→`()`, K+J→`[]`, R+U→`{}`, B+K→`<>` |
+| Operators | Pink | 9 | S+F→`->`, T+Y→`::`, H+G→`!=`, T+M→`==`, T+G→`&&` |
 
 A 50ms magenta LED pulse fires on every combo trigger for visual feedback.
 

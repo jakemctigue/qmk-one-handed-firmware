@@ -1,281 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="680" viewBox="0 0 740 680" role="img" aria-label="Sofle Choc Maltron-B _BASE layer with combos">
-  <defs>
-    <style>
-      .bg { fill: #0f172a; }
-      .title { font: 700 24px system-ui, -apple-system, Segoe UI, sans-serif; fill: #f8fafc; }
-      .subtitle { font: 400 13px system-ui, -apple-system, Segoe UI, sans-serif; fill: #cbd5e1; }
-      .key { fill: #1e293b; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
-      .keytxt { font: 700 20px system-ui, -apple-system, Segoe UI, sans-serif; fill: #f8fafc; text-anchor: middle; dominant-baseline: middle; }
-      .thumbtxt { font: 700 12px system-ui, -apple-system, Segoe UI, sans-serif; fill: #f8fafc; text-anchor: middle; dominant-baseline: middle; }
-      .combo { stroke: #a78bfa; stroke-width: 2; opacity: .42; fill: none; }
-      .combo-dot { fill: #e879f9; opacity: .9; }
-      .combo-label-bg { fill: #020617; stroke: #c084fc; stroke-width: .8; opacity: .92; }
-      .combo-label { font: 700 11px system-ui, -apple-system, Segoe UI, sans-serif; fill: #f5d0fe; text-anchor: middle; dominant-baseline: middle; }
-      .legend { font: 500 12px system-ui, -apple-system, Segoe UI, sans-serif; fill: #e2e8f0; }
-      .legend-small { font: 400 11px system-ui, -apple-system, Segoe UI, sans-serif; fill: #cbd5e1; }
-    </style>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".35"/>
-    </filter>
-  </defs>
-  <rect class="bg" x="0" y="0" width="740" height="680"/>
-  <text class="title" x="36" y="42">Sofle Choc Maltron-B — _BASE Layer</text>
-  <text class="subtitle" x="36" y="65">Left-hand base layout with firmware default combos overlaid. Right half is unused/XXX in the provided keymap.</text>
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg">
+<rect width="720" height="520" fill="#0d1117"/>
+<text x="260" y="22" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5" letter-spacing="2">BASE LAYER &#x2014; COMBO OVERLAY</text>
+<text x="260" y="38" text-anchor="middle" font-family="monospace" font-size="8" fill="#334455">32 combos &#xB7; COMBO_TERM=35ms &#xB7; COMBO_ONLY_FROM_LAYER=0</text>
+<!-- Key grid - same layout as base_layer but compact -->
+<!-- R0 -->
+<rect x="40" y="55" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="62" y="80" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">P</text>
+<rect x="90" y="49" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="112" y="74" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">B</text>
+<rect x="140" y="43" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="162" y="68" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">V</text>
+<rect x="190" y="38" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="212" y="63" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">K</text>
+<rect x="240" y="43" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="262" y="68" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">J</text>
+<rect x="290" y="48" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="312" y="73" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">X</text>
+<!-- R1 -->
+<rect x="40" y="108" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="62" y="133" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">N</text>
+<rect x="90" y="102" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="112" y="127" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">R</text>
+<rect x="140" y="96" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="162" y="121" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">D</text>
+<rect x="190" y="91" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="212" y="116" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">U</text>
+<rect x="240" y="96" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="262" y="121" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">L</text>
+<rect x="290" y="101" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="312" y="126" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">A</text>
+<!-- R2 HOME -->
+<rect x="40" y="161" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="62" y="186" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">S</text>
+<rect x="90" y="155" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="112" y="180" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">T</text>
+<rect x="140" y="149" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="162" y="174" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">H</text>
+<rect x="190" y="144" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#4caf50" stroke-width="2"/><text x="212" y="169" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#4caf50">E</text>
+<rect x="240" y="149" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="262" y="174" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">I</text>
+<rect x="290" y="154" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="312" y="179" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">O</text>
+<!-- R3 -->
+<rect x="40" y="214" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="62" y="239" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">M</text>
+<rect x="90" y="208" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="112" y="233" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">F</text>
+<rect x="140" y="202" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="162" y="227" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">Y</text>
+<rect x="190" y="197" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="212" y="222" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">G</text>
+<rect x="240" y="202" width="44" height="44" rx="6" fill="#1a1020" stroke="#ab47bc" stroke-width="0.8"/><text x="262" y="227" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">C</text>
+<rect x="290" y="207" width="44" height="44" rx="6" fill="#1a1020" stroke="#ab47bc" stroke-width="0.8"/><text x="312" y="232" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">W</text>
 
-<line class="combo" x1="264.0" y1="209.0" x2="340.0" y2="209.0"/>
-<line class="combo" x1="188.0" y1="209.0" x2="264.0" y2="209.0"/>
-<line class="combo" x1="264.0" y1="279.0" x2="340.0" y2="279.0"/>
-<line class="combo" x1="340.0" y1="279.0" x2="416.0" y2="279.0"/>
-<line class="combo" x1="112.0" y1="279.0" x2="188.0" y2="279.0"/>
-<line class="combo" x1="188.0" y1="349.0" x2="340.0" y2="349.0"/>
-<line class="combo" x1="340.0" y1="349.0" x2="416.0" y2="349.0"/>
-<line class="combo" x1="416.0" y1="349.0" x2="492.0" y2="349.0"/>
-<line class="combo" x1="264.0" y1="349.0" x2="416.0" y2="349.0"/>
-<line class="combo" x1="112.0" y1="349.0" x2="188.0" y2="349.0"/>
-<line class="combo" x1="188.0" y1="279.0" x2="340.0" y2="279.0"/>
-<line class="combo" x1="188.0" y1="349.0" x2="264.0" y2="349.0"/>
-<line class="combo" x1="264.0" y1="349.0" x2="340.0" y2="349.0"/>
-<line class="combo" x1="112.0" y1="139.0" x2="188.0" y2="139.0"/>
-<line class="combo" x1="112.0" y1="279.0" x2="112.0" y2="349.0"/>
-<line class="combo" x1="112.0" y1="349.0" x2="416.0" y2="349.0"/>
-<line class="combo" x1="112.0" y1="209.0" x2="112.0" y2="349.0"/>
-<line class="combo" x1="340.0" y1="139.0" x2="264.0" y2="139.0"/>
-<line class="combo" x1="188.0" y1="139.0" x2="264.0" y2="139.0"/>
-<line class="combo" x1="264.0" y1="139.0" x2="340.0" y2="139.0"/>
-<line class="combo" x1="264.0" y1="209.0" x2="264.0" y2="279.0"/>
-<line class="combo" x1="492.0" y1="209.0" x2="492.0" y2="349.0"/>
-<line class="combo" x1="264.0" y1="279.0" x2="264.0" y2="139.0"/>
-<line class="combo" x1="340.0" y1="279.0" x2="340.0" y2="209.0"/>
-<line class="combo" x1="416.0" y1="279.0" x2="416.0" y2="209.0"/>
-<line class="combo" x1="492.0" y1="279.0" x2="492.0" y2="139.0"/>
-<line class="combo" x1="264.0" y1="279.0" x2="264.0" y2="209.0"/>
-<line class="combo" x1="188.0" y1="279.0" x2="188.0" y2="209.0"/>
-<line class="combo" x1="188.0" y1="209.0" x2="340.0" y2="209.0"/>
-<line class="combo" x1="340.0" y1="139.0" x2="416.0" y2="139.0"/>
-<line class="combo" x1="416.0" y1="139.0" x2="492.0" y2="139.0"/>
-<line class="combo" x1="112.0" y1="349.0" x2="492.0" y2="349.0"/>
-<rect class="key" filter="url(#shadow)" x="80" y="110" width="64" height="58" rx="10"/>
-<text class="keytxt" x="112.0" y="139.0">;</text>
-<rect class="key" filter="url(#shadow)" x="156" y="110" width="64" height="58" rx="10"/>
-<text class="keytxt" x="188.0" y="139.0">W</text>
-<rect class="key" filter="url(#shadow)" x="232" y="110" width="64" height="58" rx="10"/>
-<text class="keytxt" x="264.0" y="139.0">L</text>
-<rect class="key" filter="url(#shadow)" x="308" y="110" width="64" height="58" rx="10"/>
-<text class="keytxt" x="340.0" y="139.0">D</text>
-<rect class="key" filter="url(#shadow)" x="384" y="110" width="64" height="58" rx="10"/>
-<text class="keytxt" x="416.0" y="139.0">C</text>
-<rect class="key" filter="url(#shadow)" x="460" y="110" width="64" height="58" rx="10"/>
-<text class="keytxt" x="492.0" y="139.0">U</text>
-<rect class="key" filter="url(#shadow)" x="80" y="180" width="64" height="58" rx="10"/>
-<text class="keytxt" x="112.0" y="209.0">,</text>
-<rect class="key" filter="url(#shadow)" x="156" y="180" width="64" height="58" rx="10"/>
-<text class="keytxt" x="188.0" y="209.0">S</text>
-<rect class="key" filter="url(#shadow)" x="232" y="180" width="64" height="58" rx="10"/>
-<text class="keytxt" x="264.0" y="209.0">R</text>
-<rect class="key" filter="url(#shadow)" x="308" y="180" width="64" height="58" rx="10"/>
-<text class="keytxt" x="340.0" y="209.0">I</text>
-<rect class="key" filter="url(#shadow)" x="384" y="180" width="64" height="58" rx="10"/>
-<text class="keytxt" x="416.0" y="209.0">O</text>
-<rect class="key" filter="url(#shadow)" x="460" y="180" width="64" height="58" rx="10"/>
-<text class="keytxt" x="492.0" y="209.0">M</text>
-<rect class="key" filter="url(#shadow)" x="80" y="250" width="64" height="58" rx="10"/>
-<text class="keytxt" x="112.0" y="279.0">&#x27;</text>
-<rect class="key" filter="url(#shadow)" x="156" y="250" width="64" height="58" rx="10"/>
-<text class="keytxt" x="188.0" y="279.0">N</text>
-<rect class="key" filter="url(#shadow)" x="232" y="250" width="64" height="58" rx="10"/>
-<text class="keytxt" x="264.0" y="279.0">H</text>
-<rect class="key" filter="url(#shadow)" x="308" y="250" width="64" height="58" rx="10"/>
-<text class="keytxt" x="340.0" y="279.0">E</text>
-<rect class="key" filter="url(#shadow)" x="384" y="250" width="64" height="58" rx="10"/>
-<text class="keytxt" x="416.0" y="279.0">T</text>
-<rect class="key" filter="url(#shadow)" x="460" y="250" width="64" height="58" rx="10"/>
-<text class="keytxt" x="492.0" y="279.0">A</text>
-<rect class="key" filter="url(#shadow)" x="80" y="320" width="64" height="58" rx="10"/>
-<text class="keytxt" x="112.0" y="349.0">.</text>
-<rect class="key" filter="url(#shadow)" x="156" y="320" width="64" height="58" rx="10"/>
-<text class="keytxt" x="188.0" y="349.0">F</text>
-<rect class="key" filter="url(#shadow)" x="232" y="320" width="64" height="58" rx="10"/>
-<text class="keytxt" x="264.0" y="349.0">G</text>
-<rect class="key" filter="url(#shadow)" x="308" y="320" width="64" height="58" rx="10"/>
-<text class="keytxt" x="340.0" y="349.0">P</text>
-<rect class="key" filter="url(#shadow)" x="384" y="320" width="64" height="58" rx="10"/>
-<text class="keytxt" x="416.0" y="349.0">B</text>
-<rect class="key" filter="url(#shadow)" x="460" y="320" width="64" height="58" rx="10"/>
-<text class="keytxt" x="492.0" y="349.0">Y</text>
-<rect class="key" filter="url(#shadow)" x="163.60000000000002" y="400" width="64" height="58" rx="10"/>
-<text class="thumbtxt" x="195.60000000000002" y="429.0">Ctrl</text>
-<rect class="key" filter="url(#shadow)" x="235.79999999999998" y="400" width="64" height="58" rx="10"/>
-<text class="thumbtxt" x="267.79999999999995" y="429.0">Alt</text>
-<rect class="key" filter="url(#shadow)" x="308.0" y="400" width="64" height="58" rx="10"/>
-<text class="thumbtxt" x="340.0" y="429.0">Shift</text>
-<rect class="key" filter="url(#shadow)" x="380.2" y="400" width="64" height="58" rx="10"/>
-<text class="thumbtxt" x="412.2" y="429.0">Num/Space</text>
-<rect class="key" filter="url(#shadow)" x="452.40000000000003" y="400" width="64" height="58" rx="10"/>
-<text class="thumbtxt" x="484.40000000000003" y="429.0">Sym/Bksp</text>
-<circle class="combo-dot" cx="264.0" cy="209.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="273.1" y="217.0" width="57.7" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="227.0">R+I→Tab</text>
-<circle class="combo-dot" cx="188.0" cy="209.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="197.2" y="171.0" width="57.7" height="20" rx="6"/>
-<text class="combo-label" x="226.0" y="181.0">S+R→Esc</text>
-<circle class="combo-dot" cx="264.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="279.0" r="4"/>
-<rect class="combo-label-bg" x="266.1" y="307.0" width="71.9" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="317.0">H+E→Enter</text>
-<circle class="combo-dot" cx="340.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="416.0" cy="279.0" r="4"/>
-<rect class="combo-label-bg" x="338.5" y="251.0" width="79.0" height="20" rx="6"/>
-<text class="combo-label" x="378.0" y="261.0">E+T→Delete</text>
-<circle class="combo-dot" cx="112.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="188.0" cy="279.0" r="4"/>
-<rect class="combo-label-bg" x="117.6" y="297.0" width="64.8" height="20" rx="6"/>
-<text class="combo-label" x="150.0" y="307.0">&#x27;+N→Caps</text>
-<circle class="combo-dot" cx="188.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="231.6" y="301.0" width="64.8" height="20" rx="6"/>
-<text class="combo-label" x="264.0" y="311.0">F+P→Undo</text>
-<circle class="combo-dot" cx="340.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="416.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="345.6" y="357.0" width="64.8" height="20" rx="6"/>
-<text class="combo-label" x="378.0" y="367.0">P+B→Copy</text>
-<circle class="combo-dot" cx="416.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="492.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="418.1" y="311.0" width="71.9" height="20" rx="6"/>
-<text class="combo-label" x="454.0" y="321.0">B+Y→Paste</text>
-<circle class="combo-dot" cx="264.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="416.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="311.1" y="377.0" width="57.7" height="20" rx="6"/>
-<text class="combo-label" x="340.0" y="387.0">G+B→Cut</text>
-<circle class="combo-dot" cx="112.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="188.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="106.0" y="321.0" width="88.0" height="20" rx="6"/>
-<text class="combo-label" x="150.0" y="331.0">.+F→Select All</text>
-<circle class="combo-dot" cx="188.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="279.0" r="4"/>
-<rect class="combo-label-bg" x="220.0" y="297.0" width="88.0" height="20" rx="6"/>
-<text class="combo-label" x="264.0" y="307.0">N+E→Backspace</text>
-<circle class="combo-dot" cx="188.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="204.0" y="301.0" width="44.0" height="20" rx="6"/>
-<text class="combo-label" x="226.0" y="311.0">F+G→K</text>
-<circle class="combo-dot" cx="264.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="280.0" y="357.0" width="44.0" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="367.0">G+P→J</text>
-<circle class="combo-dot" cx="112.0" cy="139.0" r="4"/>
-<circle class="combo-dot" cx="188.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="128.0" y="101.0" width="44.0" height="20" rx="6"/>
-<text class="combo-label" x="150.0" y="111.0">;+W→Q</text>
-<circle class="combo-dot" cx="112.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="112.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="52.0" y="304.0" width="44.0" height="20" rx="6"/>
-<text class="combo-label" x="74.0" y="314.0">&#x27;+.→X</text>
-<circle class="combo-dot" cx="112.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="416.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="242.0" y="321.0" width="44.0" height="20" rx="6"/>
-<text class="combo-label" x="264.0" y="331.0">.+B→Z</text>
-<circle class="combo-dot" cx="112.0" cy="209.0" r="4"/>
-<circle class="combo-dot" cx="112.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="62.0" y="269.0" width="44.0" height="20" rx="6"/>
-<text class="combo-label" x="84.0" y="279.0">,+.→V</text>
-<circle class="combo-dot" cx="340.0" cy="139.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="276.7" y="167.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="177.0">D+L→()</text>
-<circle class="combo-dot" cx="188.0" cy="139.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="200.7" y="147.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="226.0" y="157.0">W+L→[]</text>
-<circle class="combo-dot" cx="264.0" cy="139.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="276.7" y="101.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="111.0">L+D→{}</text>
-<circle class="combo-dot" cx="264.0" cy="209.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="279.0" r="4"/>
-<rect class="combo-label-bg" x="200.7" y="234.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="226.0" y="244.0">R+H→&lt;&gt;</text>
-<circle class="combo-dot" cx="492.0" cy="209.0" r="4"/>
-<circle class="combo-dot" cx="492.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="484.7" y="269.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="510.0" y="279.0">M+Y→-&gt;</text>
-<circle class="combo-dot" cx="264.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="266.7" y="199.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="292.0" y="209.0">H+L→::</text>
-<circle class="combo-dot" cx="340.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="276.7" y="234.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="244.0">E+I→!=</text>
-<circle class="combo-dot" cx="416.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="416.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="408.7" y="234.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="434.0" y="244.0">T+O→==</text>
-<circle class="combo-dot" cx="492.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="492.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="438.7" y="199.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="464.0" y="209.0">A+U→&gt;=</text>
-<circle class="combo-dot" cx="264.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="264.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="276.7" y="234.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="244.0">H+R→&lt;=</text>
-<circle class="combo-dot" cx="188.0" cy="279.0" r="4"/>
-<circle class="combo-dot" cx="188.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="144.7" y="234.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="170.0" y="244.0">N+S→&amp;&amp;</text>
-<circle class="combo-dot" cx="188.0" cy="209.0" r="4"/>
-<circle class="combo-dot" cx="340.0" cy="209.0" r="4"/>
-<rect class="combo-label-bg" x="238.7" y="227.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="264.0" y="237.0">S+I→||</text>
-<circle class="combo-dot" cx="340.0" cy="139.0" r="4"/>
-<circle class="combo-dot" cx="416.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="352.7" y="91.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="378.0" y="101.0">D+C→/*</text>
-<circle class="combo-dot" cx="416.0" cy="139.0" r="4"/>
-<circle class="combo-dot" cx="492.0" cy="139.0" r="4"/>
-<rect class="combo-label-bg" x="428.7" y="147.0" width="50.6" height="20" rx="6"/>
-<text class="combo-label" x="454.0" y="157.0">C+U→*/</text>
-<circle class="combo-dot" cx="112.0" cy="349.0" r="4"/>
-<circle class="combo-dot" cx="492.0" cy="349.0" r="4"/>
-<rect class="combo-label-bg" x="258.0" y="311.0" width="88.0" height="20" rx="6"/>
-<text class="combo-label" x="302.0" y="321.0">.+Y→#include</text>
+<!-- COMBO LINES - Punctuation (green) -->
+<line x1="62" y1="199" x2="112" y2="193" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="87" y="190" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">.</text>
+<line x1="112" y1="193" x2="162" y2="187" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="137" y="184" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">,</text>
+<line x1="162" y1="187" x2="212" y2="182" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="187" y="179" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">&#x27;</text>
+<line x1="62" y1="199" x2="162" y2="187" stroke="#66bb6a" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="112" y="206" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">;</text>
+<line x1="112" y1="193" x2="212" y2="182" stroke="#66bb6a" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="162" y="200" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">:</text>
+<line x1="62" y1="146" x2="112" y2="140" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="87" y="137" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">!</text>
+<line x1="112" y1="140" x2="162" y2="134" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="137" y="131" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">?</text>
+<line x1="162" y1="134" x2="212" y2="129" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="187" y="126" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">&#x22;</text>
+<line x1="62" y1="93" x2="112" y2="87" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="87" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">/</text>
+<line x1="112" y1="87" x2="162" y2="81" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="137" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">\</text>
 
-  <g>
-    <rect x="540" y="105" width="160" height="505" rx="14" fill="#111827" stroke="#475569"/>
-    <text class="legend" x="556" y="133">Combo outputs</text>
+<!-- COMBO LINES - Editing (cyan) -->
+<line x1="62" y1="140" x2="162" y2="128" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="112" y="148" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Tab</text>
+<line x1="62" y1="140" x2="212" y2="123" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="137" y="118" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Esc</text>
+<line x1="62" y1="193" x2="212" y2="176" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="137" y="198" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Del</text>
+<line x1="62" y1="87" x2="112" y2="134" stroke="#26c6da" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="75" y="113" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Caps</text>
+<line x1="162" y1="128" x2="262" y2="115" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="212" y="108" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">SelAll</text>
 
-<text class="legend-small" x="552" y="157.0">00 R+I → Tab</text>
-<text class="legend-small" x="552" y="170.6">01 S+R → Esc</text>
-<text class="legend-small" x="552" y="184.2">02 H+E → Enter</text>
-<text class="legend-small" x="552" y="197.8">03 E+T → Delete</text>
-<text class="legend-small" x="552" y="211.4">04 &#x27;+N → Caps</text>
-<text class="legend-small" x="552" y="225.0">05 F+P → Undo</text>
-<text class="legend-small" x="552" y="238.6">06 P+B → Copy</text>
-<text class="legend-small" x="552" y="252.2">07 B+Y → Paste</text>
-<text class="legend-small" x="552" y="265.8">08 G+B → Cut</text>
-<text class="legend-small" x="552" y="279.4">09 .+F → Select All</text>
-<text class="legend-small" x="552" y="293.0">10 N+E → Backspace</text>
-<text class="legend-small" x="552" y="306.6">11 F+G → K</text>
-<text class="legend-small" x="552" y="320.2">12 G+P → J</text>
-<text class="legend-small" x="552" y="333.8">13 ;+W → Q</text>
-<text class="legend-small" x="552" y="347.4">14 &#x27;+. → X</text>
-<text class="legend-small" x="552" y="361.0">15 .+B → Z</text>
-<text class="legend-small" x="552" y="374.6">16 ,+. → V</text>
-<text class="legend-small" x="552" y="388.2">17 D+L → ()</text>
-<text class="legend-small" x="552" y="401.8">18 W+L → []</text>
-<text class="legend-small" x="552" y="415.4">19 L+D → {}</text>
-<text class="legend-small" x="552" y="429.0">20 R+H → &lt;&gt;</text>
-<text class="legend-small" x="552" y="442.6">21 M+Y → -&gt;</text>
-<text class="legend-small" x="552" y="456.2">22 H+L → ::</text>
-<text class="legend-small" x="552" y="469.8">23 E+I → !=</text>
-<text class="legend-small" x="552" y="483.4">24 T+O → ==</text>
-<text class="legend-small" x="552" y="497.0">25 A+U → &gt;=</text>
-<text class="legend-small" x="552" y="510.6">26 H+R → &lt;=</text>
-<text class="legend-small" x="552" y="524.2">27 N+S → &amp;&amp;</text>
-<text class="legend-small" x="552" y="537.8">28 S+I → ||</text>
-<text class="legend-small" x="552" y="551.4">29 D+C → /*</text>
-<text class="legend-small" x="552" y="565.0">30 C+U → */</text>
-<text class="legend-small" x="552" y="578.6">31 .+Y → #include</text>
-  </g>
+<!-- COMBO LINES - Clipboard (red/yellow) -->
+<line x1="112" y1="240" x2="162" y2="234" stroke="#ef5350" stroke-width="2" opacity="0.6"/><text x="137" y="248" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Undo</text>
+<line x1="162" y1="234" x2="212" y2="229" stroke="#ef5350" stroke-width="2" opacity="0.6"/><text x="187" y="242" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Copy</text>
+<line x1="62" y1="246" x2="162" y2="234" stroke="#ef5350" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="112" y="254" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Paste</text>
+<line x1="112" y1="240" x2="212" y2="229" stroke="#ef5350" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="162" y="250" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Cut</text>
+
+<!-- COMBO LINES - Brackets (orange) -->
+<line x1="162" y1="75" x2="212" y2="70" stroke="#ffb74d" stroke-width="2" opacity="0.6"/><text x="187" y="67" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">()</text>
+<line x1="212" y1="70" x2="262" y2="75" stroke="#ffb74d" stroke-width="2" opacity="0.6"/><text x="237" y="67" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">[]</text>
+<line x1="112" y1="134" x2="212" y2="123" stroke="#ffb74d" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="162" y="114" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">{}</text>
+<line x1="112" y1="81" x2="212" y2="70" stroke="#ffb74d" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="162" y="64" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">&lt;&gt;</text>
+
+<!-- COMBO LINES - Operators (pink/purple) -->
+<line x1="62" y1="199" x2="112" y2="240" stroke="#ce93d8" stroke-width="1.5" opacity="0.5"/><text x="74" y="224" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">-&gt;</text>
+<line x1="112" y1="193" x2="162" y2="234" stroke="#ce93d8" stroke-width="1.5" opacity="0.5"/><text x="124" y="218" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">::</text>
+<line x1="162" y1="187" x2="212" y2="229" stroke="#ce93d8" stroke-width="1.5" opacity="0.5"/><text x="174" y="212" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">!=</text>
+<line x1="112" y1="193" x2="62" y2="246" stroke="#ce93d8" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="75" y="220" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">==</text>
+<line x1="162" y1="81" x2="212" y2="123" stroke="#ce93d8" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="200" y="100" text-anchor="middle" font-family="monospace" font-size="5" fill="#ce93d8">#include</text>
+<line x1="62" y1="199" x2="162" y2="234" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="100" y="224" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">&gt;=</text>
+<line x1="162" y1="187" x2="112" y2="240" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="149" y="218" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">&lt;=</text>
+<line x1="112" y1="193" x2="212" y2="229" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="175" y="220" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">&amp;&amp;</text>
+<line x1="62" y1="246" x2="212" y2="229" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="137" y="252" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">||</text>
+
+<!-- Legend panel -->
+<rect x="370" y="50" width="330" height="445" rx="8" fill="#0d1020" stroke="#1a2a4a" stroke-width="1"/>
+<text x="535" y="72" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#42a5f5" letter-spacing="1">COMBO REFERENCE</text>
+
+<text x="385" y="95" font-family="monospace" font-size="9" font-weight="bold" fill="#66bb6a">&#x25CF; PUNCTUATION (10)</text>
+<text x="395" y="110" font-family="monospace" font-size="7.5" fill="#556688">S + T  &#x2192;  .   (period)</text>
+<text x="395" y="122" font-family="monospace" font-size="7.5" fill="#556688">T + H  &#x2192;  ,   (comma)</text>
+<text x="395" y="134" font-family="monospace" font-size="7.5" fill="#556688">H + E  &#x2192;  &#x27;   (apostrophe)</text>
+<text x="395" y="146" font-family="monospace" font-size="7.5" fill="#556688">S + H  &#x2192;  ;   (semicolon)</text>
+<text x="395" y="158" font-family="monospace" font-size="7.5" fill="#556688">T + E  &#x2192;  :   (colon)</text>
+<text x="395" y="170" font-family="monospace" font-size="7.5" fill="#556688">N + R  &#x2192;  !   (exclaim)</text>
+<text x="395" y="182" font-family="monospace" font-size="7.5" fill="#556688">R + D  &#x2192;  ?   (question)</text>
+<text x="395" y="194" font-family="monospace" font-size="7.5" fill="#556688">D + U  &#x2192;  &#x22;   (double quote)</text>
+<text x="395" y="206" font-family="monospace" font-size="7.5" fill="#556688">P + B  &#x2192;  /   (slash)</text>
+<text x="395" y="218" font-family="monospace" font-size="7.5" fill="#556688">B + V  &#x2192;  \   (backslash)</text>
+
+<text x="385" y="240" font-family="monospace" font-size="9" font-weight="bold" fill="#26c6da">&#x25CF; EDITING (5)</text>
+<text x="395" y="255" font-family="monospace" font-size="7.5" fill="#556688">N + D  &#x2192;  Tab</text>
+<text x="395" y="267" font-family="monospace" font-size="7.5" fill="#556688">N + U  &#x2192;  Escape</text>
+<text x="395" y="279" font-family="monospace" font-size="7.5" fill="#556688">S + E  &#x2192;  Delete</text>
+<text x="395" y="291" font-family="monospace" font-size="7.5" fill="#556688">P + R  &#x2192;  Caps Lock</text>
+<text x="395" y="303" font-family="monospace" font-size="7.5" fill="#556688">D + L  &#x2192;  Select All</text>
+
+<text x="385" y="325" font-family="monospace" font-size="9" font-weight="bold" fill="#ef5350">&#x25CF; CLIPBOARD (4)</text>
+<text x="395" y="340" font-family="monospace" font-size="7.5" fill="#556688">F + Y  &#x2192;  Undo (Ctrl+Z)</text>
+<text x="395" y="352" font-family="monospace" font-size="7.5" fill="#556688">Y + G  &#x2192;  Copy (Ctrl+C)</text>
+<text x="395" y="364" font-family="monospace" font-size="7.5" fill="#556688">M + Y  &#x2192;  Paste (Ctrl+V)</text>
+<text x="395" y="376" font-family="monospace" font-size="7.5" fill="#556688">F + G  &#x2192;  Cut (Ctrl+X)</text>
+
+<text x="385" y="398" font-family="monospace" font-size="9" font-weight="bold" fill="#ffb74d">&#x25CF; BRACKETS (4)</text>
+<text x="395" y="413" font-family="monospace" font-size="7.5" fill="#556688">V + K  &#x2192;  ( )  parentheses</text>
+<text x="395" y="425" font-family="monospace" font-size="7.5" fill="#556688">K + J  &#x2192;  [ ]  square</text>
+<text x="395" y="437" font-family="monospace" font-size="7.5" fill="#556688">R + U  &#x2192;  { }  curly</text>
+<text x="395" y="449" font-family="monospace" font-size="7.5" fill="#556688">B + K  &#x2192;  &lt; &gt;  angle</text>
+
+<text x="385" y="468" font-family="monospace" font-size="9" font-weight="bold" fill="#ce93d8">&#x25CF; OPERATORS (9)</text>
+<text x="395" y="480" font-family="monospace" font-size="6.5" fill="#556688">S+F=-&gt;  T+Y=::  H+G=!=  T+M===  V+U=#include</text>
+<text x="395" y="491" font-family="monospace" font-size="6.5" fill="#556688">S+Y=&gt;=  H+F=&lt;=  T+G=&amp;&amp;  M+G=||</text>
 </svg>

@@ -1136,36 +1136,44 @@
       ]
     };
 
-    const COMBO_LIST = ['V', 'K', 'X', 'J', 'Z', 'Q', '?', '"', ':', '/'];
+    const COMBO_LIST = ['.', ',', "'", ';', ':', '!', '?', '"', '/', '\\'];
 
     // ═══════════════════════════════════════════════════════════
     // POSITION MAPS — BASE, NUM layer, SYM layer
     // rows 1-4, cols 1-6
     // ═══════════════════════════════════════════════════════════
     const POSITIONS = {
-      ';': { type: 'single', row: 1, col: 1 }, 'b': { type: 'single', row: 1, col: 2 },
-      'w': { type: 'single', row: 1, col: 3 }, 'f': { type: 'single', row: 1, col: 4 },
-      'g': { type: 'single', row: 1, col: 5 }, 'y': { type: 'single', row: 1, col: 6 },
-      ',': { type: 'single', row: 2, col: 1 }, 'd': { type: 'single', row: 2, col: 2 },
-      'l': { type: 'single', row: 2, col: 3 }, 's': { type: 'single', row: 2, col: 4 },
-      'h': { type: 'single', row: 2, col: 5 }, 'i': { type: 'single', row: 2, col: 6 },
-      "'": { type: 'single', row: 3, col: 1 }, 'a': { type: 'single', row: 3, col: 2 },
-      'e': { type: 'single', row: 3, col: 3 }, 't': { type: 'single', row: 3, col: 4 },
-      'n': { type: 'single', row: 3, col: 5 }, 'o': { type: 'single', row: 3, col: 6 },
-      '.': { type: 'single', row: 4, col: 1 }, 'p': { type: 'single', row: 4, col: 2 },
-      'm': { type: 'single', row: 4, col: 3 }, 'c': { type: 'single', row: 4, col: 4 },
-      'r': { type: 'single', row: 4, col: 5 }, 'u': { type: 'single', row: 4, col: 6 },
-      'v': { type: 'combo', combo: ['A', 'E'], positions: [{ row: 3, col: 2 }, { row: 3, col: 3 }] },
-      'k': { type: 'combo', combo: ['E', 'N'], positions: [{ row: 3, col: 3 }, { row: 3, col: 5 }] },
-      'x': { type: 'combo', combo: ['S', 'H'], positions: [{ row: 2, col: 4 }, { row: 2, col: 5 }] },
-      'j': { type: 'combo', combo: ['H', 'I'], positions: [{ row: 2, col: 5 }, { row: 2, col: 6 }] },
-      'z': { type: 'combo', combo: ['.', 'P'], positions: [{ row: 4, col: 1 }, { row: 4, col: 2 }] },
-      'q': { type: 'combo', combo: [';', 'B'], positions: [{ row: 1, col: 1 }, { row: 1, col: 2 }] },
-      '?': { type: 'combo', combo: ['W', 'F'], positions: [{ row: 1, col: 3 }, { row: 1, col: 4 }] },
-      '"': { type: 'combo', combo: ['B', 'W'], positions: [{ row: 1, col: 2 }, { row: 1, col: 3 }] },
-      ':': { type: 'combo', combo: ['F', 'G'], positions: [{ row: 1, col: 4 }, { row: 1, col: 5 }] },
-      '/': { type: 'combo', combo: ['G', 'Y'], positions: [{ row: 1, col: 5 }, { row: 1, col: 6 }] },
-      ' ': { type: 'thumb', label: 'T4' }
+      // R0: P B V K J X
+      'p': { type: 'single', row: 1, col: 1 }, 'b': { type: 'single', row: 1, col: 2 },
+      'v': { type: 'single', row: 1, col: 3 }, 'k': { type: 'single', row: 1, col: 4 },
+      'j': { type: 'single', row: 1, col: 5 }, 'x': { type: 'single', row: 1, col: 6 },
+      // R1: N R D U L A
+      'n': { type: 'single', row: 2, col: 1 }, 'r': { type: 'single', row: 2, col: 2 },
+      'd': { type: 'single', row: 2, col: 3 }, 'u': { type: 'single', row: 2, col: 4 },
+      'l': { type: 'single', row: 2, col: 5 }, 'a': { type: 'single', row: 2, col: 6 },
+      // R2 HOME: S T H E I O
+      's': { type: 'single', row: 3, col: 1 }, 't': { type: 'single', row: 3, col: 2 },
+      'h': { type: 'single', row: 3, col: 3 }, 'e': { type: 'single', row: 3, col: 4 },
+      'i': { type: 'single', row: 3, col: 5 }, 'o': { type: 'single', row: 3, col: 6 },
+      // R3: M F Y G C W (home-row mods)
+      'm': { type: 'single', row: 4, col: 1 }, 'f': { type: 'single', row: 4, col: 2 },
+      'y': { type: 'single', row: 4, col: 3 }, 'g': { type: 'single', row: 4, col: 4 },
+      'c': { type: 'single', row: 4, col: 5 }, 'w': { type: 'single', row: 4, col: 6 },
+      // Thumb: Z=T1, Q=T5
+      'z': { type: 'thumb', label: 'T1' },
+      'q': { type: 'thumb', label: 'T5' },
+      // Punctuation combos
+      '.': { type: 'combo', combo: ['S', 'T'], positions: [{ row: 3, col: 1 }, { row: 3, col: 2 }] },
+      ',': { type: 'combo', combo: ['T', 'H'], positions: [{ row: 3, col: 2 }, { row: 3, col: 3 }] },
+      "'": { type: 'combo', combo: ['H', 'E'], positions: [{ row: 3, col: 3 }, { row: 3, col: 4 }] },
+      ';': { type: 'combo', combo: ['S', 'H'], positions: [{ row: 3, col: 1 }, { row: 3, col: 3 }] },
+      ':': { type: 'combo', combo: ['T', 'E'], positions: [{ row: 3, col: 2 }, { row: 3, col: 4 }] },
+      '!': { type: 'combo', combo: ['N', 'R'], positions: [{ row: 2, col: 1 }, { row: 2, col: 2 }] },
+      '?': { type: 'combo', combo: ['R', 'D'], positions: [{ row: 2, col: 2 }, { row: 2, col: 3 }] },
+      '"': { type: 'combo', combo: ['D', 'U'], positions: [{ row: 2, col: 3 }, { row: 2, col: 4 }] },
+      '/': { type: 'combo', combo: ['P', 'B'], positions: [{ row: 1, col: 1 }, { row: 1, col: 2 }] },
+      '\\': { type: 'combo', combo: ['B', 'V'], positions: [{ row: 1, col: 2 }, { row: 1, col: 3 }] },
+      ' ': { type: 'thumb', label: 'T3' }
     };
 
     // NUM layer: R3 = F11 1 2 3 4 5 · R4 = F12 6 7 8 9 0 (hold T4)
@@ -1238,11 +1246,11 @@
       let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
       svg += `<rect x="0" y="0" width="${W}" height="${H}" fill="#170e02" rx="4"${isLayer ? ` stroke="${layerColor}" stroke-width="1"` : ''}/>`;
 
-      // Home row blue vector (A-E-T-N = R3 C2-C5)
+      // Home row blue vector (S-T-H-E-I-O = R3 C1-C6)
       const hrY = padY + (3 - 1) * cellH + cellH / 2;
-      const hrX1 = padX + (2 - 1) * cellW, hrX2 = padX + 5 * cellW;
+      const hrX1 = padX, hrX2 = padX + 6 * cellW;
       svg += `<line x1="${hrX1}" y1="${hrY}" x2="${hrX2}" y2="${hrY}" stroke="var(--vec-blue)" stroke-width="2" opacity="0.9" stroke-linecap="round"/>`;
-      for (let c = 2; c <= 5; c++) {
+      for (let c = 1; c <= 6; c++) {
         const cx = padX + (c - 1) * cellW + cellW / 2;
         svg += `<circle cx="${cx}" cy="${hrY}" r="1.5" fill="var(--vec-blue)"/>`;
       }
