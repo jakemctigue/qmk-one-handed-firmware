@@ -1,0 +1,192 @@
+<svg width="590" height="640" viewBox="0 0 590 640" xmlns="http://www.w3.org/2000/svg">
+<rect width="590" height="640" fill="#1a1b2e"/>
+<defs><filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<text x="295" y="26" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#a0a0cc" letter-spacing="2">SOFLE CHOC · MALTRON-B · _BASE LAYER</text>
+<text x="295" y="44" text-anchor="middle" font-family="monospace" font-size="9" fill="#5555aa">Left-half standalone · All 32 combos · Col-1 home row · curly-brace fixed to C+U</text>
+<text x="48" y="254" text-anchor="end" dominant-baseline="middle" font-family="monospace" font-size="8" fill="#3a6aaf" opacity="0.8">HOME</text>
+<line x1="52" y1="254" x2="416" y2="238" stroke="#3a6aaf" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.35"/>
+<path d="M 203 169 Q 226 118 265 161" fill="none" stroke="#26c6da" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="215" y="135" width="31" height="14" rx="6" fill="#26c6da" opacity="0.92"/>
+<text x="230" y="142" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">TAB</text>
+<path d="M 141 184 Q 166 132 203 169" fill="none" stroke="#26c6da" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="154" y="147" width="31" height="14" rx="6" fill="#26c6da" opacity="0.92"/>
+<text x="169" y="154" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">ESC</text>
+<path d="M 203 231 Q 226 178 265 223" fill="none" stroke="#26c6da" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="215" y="195" width="31" height="14" rx="6" fill="#26c6da" opacity="0.92"/>
+<text x="230" y="202" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">ENT</text>
+<path d="M 265 223 Q 286 178 327 231" fill="none" stroke="#26c6da" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="276" y="195" width="31" height="14" rx="6" fill="#26c6da" opacity="0.92"/>
+<text x="291" y="202" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">DEL</text>
+<path d="M 79 254 Q 104 208 141 246" fill="none" stroke="#26c6da" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="88" y="222" width="38" height="14" rx="6" fill="#26c6da" opacity="0.92"/>
+<text x="107" y="229" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">CAPS</text>
+<path d="M 141 246 Q 196 202 265 223" fill="none" stroke="#26c6da" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="181" y="211" width="38" height="14" rx="6" fill="#26c6da" opacity="0.92"/>
+<text x="200" y="218" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">BSPC</text>
+<path d="M 141 308 Q 166 252 203 293" fill="none" stroke="#66bb6a" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="155" y="269" width="28" height="14" rx="6" fill="#66bb6a" opacity="0.92"/>
+<text x="169" y="276" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">K</text>
+<path d="M 203 293 Q 226 246 265 285" fill="none" stroke="#66bb6a" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="216" y="261" width="28" height="14" rx="6" fill="#66bb6a" opacity="0.92"/>
+<text x="230" y="268" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">J</text>
+<path d="M 79 130 Q 104 76 141 122" fill="none" stroke="#66bb6a" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="93" y="94" width="28" height="14" rx="6" fill="#66bb6a" opacity="0.92"/>
+<text x="107" y="101" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">Q</text>
+<path d="M 79 254 Q 42 270 79 316" fill="none" stroke="#66bb6a" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="46" y="271" width="28" height="14" rx="6" fill="#66bb6a" opacity="0.92"/>
+<text x="60" y="278" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">X</text>
+<path d="M 79 192 Q 26 246 79 316" fill="none" stroke="#66bb6a" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="38" y="243" width="28" height="14" rx="6" fill="#66bb6a" opacity="0.92"/>
+<text x="52" y="250" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">V</text>
+<path d="M 79 316 Q 196 352 327 293" fill="none" stroke="#66bb6a" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="186" y="321" width="28" height="14" rx="6" fill="#66bb6a" opacity="0.92"/>
+<text x="200" y="328" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">Z</text>
+<path d="M 141 308 Q 196 262 265 285" fill="none" stroke="#ffd740" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="181" y="272" width="38" height="14" rx="6" fill="#ffd740" opacity="0.92"/>
+<text x="200" y="279" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">UNDO</text>
+<path d="M 265 285 Q 286 254 327 293" fill="none" stroke="#ffd740" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="272" y="265" width="38" height="14" rx="6" fill="#ffd740" opacity="0.92"/>
+<text x="291" y="272" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">COPY</text>
+<path d="M 327 293 Q 346 262 389 300" fill="none" stroke="#ffd740" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="330" y="272" width="45" height="14" rx="6" fill="#ffd740" opacity="0.92"/>
+<text x="352" y="279" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">PASTE</text>
+<path d="M 203 293 Q 256 254 327 293" fill="none" stroke="#ffd740" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="245" y="267" width="31" height="14" rx="6" fill="#ffd740" opacity="0.92"/>
+<text x="260" y="274" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">CUT</text>
+<path d="M 79 316 Q 106 284 141 308" fill="none" stroke="#ffd740" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="89" y="291" width="38" height="14" rx="6" fill="#ffd740" opacity="0.92"/>
+<text x="108" y="298" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">SALL</text>
+<path d="M 265 99 Q 226 60 203 107" fill="none" stroke="#ff9100" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="216" y="75" width="28" height="14" rx="6" fill="#ff9100" opacity="0.92"/>
+<text x="230" y="82" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">()</text>
+<path d="M 141 122 Q 166 74 203 107" fill="none" stroke="#ff9100" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="155" y="87" width="28" height="14" rx="6" fill="#ff9100" opacity="0.92"/>
+<text x="169" y="94" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">[]</text>
+<path d="M 327 107 Q 416 56 389 114" fill="none" stroke="#ff9100" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="372" y="76" width="31" height="14" rx="6" fill="#ff9100" opacity="0.92" stroke="#44ff88" stroke-width="2"/>
+<text x="387" y="83" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">{ }</text>
+<path d="M 203 169 Q 222 193 203 231" fill="none" stroke="#ff9100" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="198" y="189" width="28" height="14" rx="6" fill="#ff9100" opacity="0.92"/>
+<text x="212" y="196" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111"><></text>
+<path d="M 389 176 Q 416 231 389 300" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="388" y="227" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="402" y="234" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">-></text>
+<path d="M 203 231 Q 248 153 203 107" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="212" y="154" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="226" y="161" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">::</text>
+<path d="M 265 223 Q 292 176 265 161" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="264" y="177" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="278" y="184" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">!=</text>
+<path d="M 327 231 Q 354 188 327 169" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="326" y="187" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="340" y="194" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">==</text>
+<path d="M 389 238 Q 438 170 389 114" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="400" y="166" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="414" y="173" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">>=</text>
+<path d="M 203 231 Q 170 193 203 169" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="172" y="189" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="186" y="196" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111"><=</text>
+<path d="M 141 246 Q 162 208 141 184" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="138" y="205" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="152" y="212" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">&&</text>
+<path d="M 141 184 Q 196 144 265 161" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="186" y="151" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="200" y="158" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">||</text>
+<path d="M 265 99 Q 286 64 327 107" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="277" y="77" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="291" y="84" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">/*</text>
+<path d="M 141 246 Q 152 200 141 184" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="132" y="201" width="28" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="146" y="208" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">*/</text>
+<path d="M 79 316 Q 226 418 389 300" fill="none" stroke="#f48fb1" stroke-width="1.8" opacity="0.78" filter="url(#glow)"/>
+<rect x="208" y="356" width="45" height="14" rx="6" fill="#f48fb1" opacity="0.92"/>
+<text x="230" y="363" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#111">#incl</text>
+<text x="295" y="38" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#ffaa44">⚠  curly-brace moved to C+U (green border).  */ reassigned to N+S in firmware.</text>
+<rect x="52" y="103" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="79" y="130" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">;</text>
+<rect x="114" y="95" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="141" y="122" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">W</text>
+<rect x="176" y="80" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="203" y="107" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">L</text>
+<rect x="238" y="72" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="265" y="99" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">D</text>
+<rect x="300" y="80" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="327" y="107" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">C</text>
+<rect x="362" y="87" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="389" y="114" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">U</text>
+<rect x="52" y="165" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="79" y="192" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">,</text>
+<rect x="114" y="157" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="141" y="184" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">S</text>
+<rect x="176" y="142" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="203" y="169" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">R</text>
+<rect x="238" y="134" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="265" y="161" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">I</text>
+<rect x="300" y="142" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="327" y="169" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">O</text>
+<rect x="362" y="149" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="389" y="176" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">M</text>
+<rect x="52" y="227" width="(141, 184)" height="(141, 184)" rx="8" fill="#1e3a5f" stroke="#3a6aaf" stroke-width="2"/>
+<text x="79" y="254" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">'</text>
+<rect x="114" y="219" width="(141, 184)" height="(141, 184)" rx="8" fill="#1e3a5f" stroke="#3a6aaf" stroke-width="2"/>
+<text x="141" y="246" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">N</text>
+<rect x="176" y="204" width="(141, 184)" height="(141, 184)" rx="8" fill="#1e3a5f" stroke="#3a6aaf" stroke-width="2"/>
+<text x="203" y="231" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">H</text>
+<rect x="238" y="196" width="(141, 184)" height="(141, 184)" rx="8" fill="#1e3a5f" stroke="#3a6aaf" stroke-width="2"/>
+<text x="265" y="223" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">E</text>
+<rect x="300" y="204" width="(141, 184)" height="(141, 184)" rx="8" fill="#1e3a5f" stroke="#3a6aaf" stroke-width="2"/>
+<text x="327" y="231" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">T</text>
+<rect x="362" y="211" width="(141, 184)" height="(141, 184)" rx="8" fill="#1e3a5f" stroke="#3a6aaf" stroke-width="2"/>
+<text x="389" y="238" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">A</text>
+<rect x="52" y="289" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="79" y="316" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">.</text>
+<rect x="114" y="281" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="141" y="308" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">F</text>
+<rect x="176" y="266" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="203" y="293" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">G</text>
+<rect x="238" y="258" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="265" y="285" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">P</text>
+<rect x="300" y="266" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="327" y="293" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">B</text>
+<rect x="362" y="273" width="(141, 184)" height="(141, 184)" rx="8" fill="#2a2d4a" stroke="#4a4d7a" stroke-width="1.2"/>
+<text x="389" y="300" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">Y</text>
+<rect x="424" y="243" width="(141, 184)" height="(141, 184)" rx="8" fill="#1a3d2f" stroke="#2a6a4a" stroke-width="1.2"/>
+<text x="451" y="263" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#e8e8f0">◉</text>
+<text x="451" y="279" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="7.5" fill="#8888aa">MUTE</text>
+<rect x="145" y="343" width="(141, 184)" height="(141, 184)" rx="8" fill="#2d1f4a" stroke="#5a3a8a" stroke-width="1.2"/>
+<text x="172" y="370" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">CTL</text>
+<rect x="207" y="328" width="(141, 184)" height="(141, 184)" rx="8" fill="#2d1f4a" stroke="#5a3a8a" stroke-width="1.2"/>
+<text x="234" y="355" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">ALT</text>
+<rect x="269" y="329" width="(141, 184)" height="(141, 184)" rx="8" fill="#2d1f4a" stroke="#5a3a8a" stroke-width="1.2"/>
+<text x="296" y="356" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#e8e8f0">SFT</text>
+<rect x="331" y="335" width="(141, 184)" height="(141, 184)" rx="8" fill="#2d1f4a" stroke="#3a6aaf" stroke-width="1.2"/>
+<text x="358" y="355" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#e8e8f0">SPC</text>
+<text x="358" y="371" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="7.5" fill="#8888aa">NUM▶</text>
+<rect x="424" y="335" width="(141, 184)" height="(141, 184)" rx="8" fill="#2d1f4a" stroke="#3a6aaf" stroke-width="1.2"/>
+<text x="451" y="355" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#e8e8f0">BSPC</text>
+<text x="451" y="371" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="7.5" fill="#8888aa">◀SYM</text>
+<text x="172" y="409" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#555588">T1</text>
+<text x="234" y="394" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#555588">T2</text>
+<text x="296" y="395" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#555588">T3</text>
+<text x="358" y="401" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#555588">T4</text>
+<text x="451" y="401" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#555588">T5</text>
+<text x="295" y="480" text-anchor="middle" font-family="monospace" font-size="8" fill="#446688">Z and #include arc below keyfield · Green border = fixed curly-brace combo (C+U)</text>
+<rect x="20" y="480" width="550" height="136" rx="8" fill="#1e1f36" stroke="#30305a" stroke-width="1"/>
+<text x="295" y="498" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#7777bb" letter-spacing="2">COMBO CATEGORIES</text>
+<rect x="28" y="508" width="12" height="12" rx="3" fill="#26c6da"/>
+<text x="45" y="514.5" dominant-baseline="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#26c6da">UTILITY </text>
+<text x="121" y="514.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" fill="#7777aa">TAB · ESC · ENT · DEL · CAPS · BSPC</text>
+<rect x="28" y="528" width="12" height="12" rx="3" fill="#66bb6a"/>
+<text x="45" y="534.5" dominant-baseline="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#66bb6a">LETTERS </text>
+<text x="121" y="534.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" fill="#7777aa">K · J · Q · X · V · Z  (combo-only letters)</text>
+<rect x="28" y="548" width="12" height="12" rx="3" fill="#ffd740"/>
+<text x="45" y="554.5" dominant-baseline="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#ffd740">EDITING </text>
+<text x="121" y="554.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" fill="#7777aa">UNDO · COPY · PASTE · CUT · SEL-ALL</text>
+<rect x="28" y="568" width="12" height="12" rx="3" fill="#ff9100"/>
+<text x="45" y="574.5" dominant-baseline="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#ff9100">BRACKETS</text>
+<text x="121" y="574.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" fill="#7777aa">() · [] · curly (C+U, green) · <>  cursor placed inside</text>
+<rect x="28" y="588" width="12" height="12" rx="3" fill="#f48fb1"/>
+<text x="45" y="594.5" dominant-baseline="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#f48fb1">OPERATORS</text>
+<text x="121" y="594.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" fill="#7777aa">-> · :: · != · == · >= · <= · && · || · /* · */ · #incl</text>
+<text x="28" y="618" font-family="monospace" font-size="7.5" fill="#555577">Curly-brace fixed: was D+L (conflict with parens), now C+U. Firmware combo table updated accordingly.</text>
+</svg>

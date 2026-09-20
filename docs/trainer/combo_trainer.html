@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sofle Combo Trainer v3</title>
+  <style>
+    :root {
+      /* Orange-on-black — all hues derived from the orange family */
+      --bg: #0c0700;
+      --panel: #140d02;
+      --panel-2: #1e1404;
+      --border: #4a3410;
+      --text: #f5e6d0;
+      --text-dim: #b8905a;
+      --text-bright: #fff6ea;
+      --accent: #ff8c1a;
+      /* core orange */
+      --good: #ffd24d;
+      /* gold */
+      --warn: #ff9e2e;
+      /* amber */
+      --bad: #ff4a21;
+      /* rust / red-orange */
+      --vec-blue: #ffb066;
+      /* peach — grid + home-row vector */
+      --vec-red: #ff3d1f;
+      /* deep rust — target highlight */
+      --vec-red-fill: rgba(255, 61, 31, 0.20);
+      --combo-glow: #ffae42;
+      /* combo hint — bright apricot */
+      --phase-c: #ffa726;
+      /* phase accents — saturated amber */
+      --sm2-c: #ffcf87;
+      /* SM-2 badge — pale gold */
+      --num-c: #ff9e40;
+      /* NUM layer — mid orange */
+      --sym-c: #ffd9a0;
+      /* SYM layer — light apricot */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--text-bright);
+    }
+
+    .subtitle {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 3px;
+      margin-top: 3px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 6px 12px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      transition: all 0.12s;
+    }
+
+    .tab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .tab.phases-tab {
+      border-color: var(--phase-c);
+    }
+
+    .tab.phases-tab.active {
+      background: var(--phase-c);
+    }
+
+    .tab.ngram-tab {
+      border-color: var(--combo-glow);
+    }
+
+    .tab.ngram-tab.active {
+      background: var(--combo-glow);
+    }
+
+    .tab.num-tab {
+      border-color: var(--num-c);
+    }
+
+    .tab.num-tab.active {
+      background: var(--num-c);
+    }
+
+    .tab.sym-tab {
+      border-color: var(--sym-c);
+    }
+
+    .tab.sym-tab.active {
+      background: var(--sym-c);
+    }
+
+    /* Phase strip */
+    .phase-strip {
+      background: var(--panel);
+      border: 1.5px solid var(--phase-c);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phase-strip.hidden {
+      display: none !important;
+    }
+
+    .phase-nodes {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .phase-node {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      font-family: ui-monospace, monospace;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .phase-node:hover {
+      border-color: var(--phase-c);
+      color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .phase-node.done {
+      background: var(--good);
+      border-color: var(--good);
+      color: var(--bg);
+    }
+
+    .phase-node.current {
+      background: var(--phase-c);
+      border-color: var(--phase-c);
+      color: var(--bg);
+    }
+
+    .phase-arrow {
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .phase-info {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .phase-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--phase-c);
+      letter-spacing: 2px;
+    }
+
+    .phase-desc {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .phase-steps {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    .step-chip {
+      padding: 3px 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-family: ui-monospace, monospace;
+    }
+
+    .step-chip:hover {
+      border-color: var(--phase-c);
+      color: var(--text);
+    }
+
+    .step-chip.current {
+      background: var(--phase-c);
+      color: var(--bg);
+      border-color: var(--phase-c);
+    }
+
+    .phase-advance-btn {
+      padding: 5px 12px;
+      background: var(--phase-c);
+      color: var(--bg);
+      border: none;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+      display: block;
+      opacity: 0.6;
+    }
+
+    .phase-advance-btn.ready {
+      opacity: 1;
+      animation: pulse 1.5s infinite;
+    }
+
+    .phase-advance-btn:hover {
+      opacity: 1;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    /* Drill card */
+    .drill-card {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-label {
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    /* Vector strip */
+    .vector-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      min-height: 100px;
+      padding: 6px 0;
+    }
+
+    .char-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s;
+    }
+
+    .char-block.current {
+      transform: scale(1.08);
+    }
+
+    .vector-grid {
+      width: 62px;
+      height: 46px;
+      position: relative;
+    }
+
+    .char-letter {
+      font-size: 30px;
+      font-weight: 800;
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      line-height: 1;
+      min-width: 30px;
+      text-align: center;
+      transition: color 0.1s;
+    }
+
+    .char-letter.typed {
+      color: var(--good);
+    }
+
+    .char-letter.wrong {
+      color: var(--bad);
+      background: rgba(255, 122, 138, 0.18);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    .char-letter.pending {
+      color: var(--text-dim);
+    }
+
+    .char-letter.current {
+      color: var(--text-bright);
+    }
+
+    .blind-active .char-letter {
+      opacity: 0 !important;
+    }
+
+    .combo-label {
+      font-family: ui-monospace, monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      min-height: 11px;
+      text-align: center;
+    }
+
+    .combo-label .combo-kp {
+      color: var(--combo-glow);
+      font-weight: 700;
+    }
+
+    .combo-label .layer-kp {
+      color: var(--num-c);
+      font-weight: 700;
+    }
+
+    /* Timing display */
+    .timing-display {
+      display: none;
+      margin: 8px 0 6px;
+    }
+
+    .timing-display.visible {
+      display: block;
+    }
+
+    .timing-label {
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .timing-bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 3px;
+      height: 40px;
+    }
+
+    .timing-bar {
+      min-width: 14px;
+      border-radius: 2px 2px 0 0;
+      transition: height 0.3s;
+    }
+
+    .timing-bar-label {
+      font-size: 8px;
+      font-family: ui-monospace, monospace;
+      text-align: center;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .sm2-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-right: 4px;
+      background: rgba(198, 153, 255, 0.18);
+      color: var(--sm2-c);
+      border: 1px solid var(--sm2-c);
+    }
+
+    /* Input */
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #input {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel-2);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 16px;
+      color: var(--text);
+      font-size: 21px;
+      font-family: ui-monospace, monospace;
+      letter-spacing: 3px;
+      text-align: center;
+      outline: none;
+    }
+
+    #input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Stats */
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 58px;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-bright);
+    }
+
+    .stat-value.good {
+      color: var(--good);
+    }
+
+    .stat-value.warn {
+      color: var(--warn);
+    }
+
+    .stat-value.bad {
+      color: var(--bad);
+    }
+
+    /* Goal bar */
+    .goal-bar-wrap {
+      margin-top: 8px;
+    }
+
+    .goal-bar-label {
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 3px;
+    }
+
+    .goal-bar-track {
+      width: 100%;
+      max-width: 420px;
+      height: 6px;
+      background: var(--panel-2);
+      border-radius: 3px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.4s;
+      background: linear-gradient(90deg, var(--good), var(--accent));
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--text-bright);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    button.active-toggle {
+      background: var(--panel-2);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+
+    @media (max-width: 750px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .char-letter {
+        font-size: 24px;
+      }
+
+      .vector-grid {
+        width: 52px;
+        height: 40px;
+      }
+    }
+
+    .dashboard-panel {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .dashboard-panel h3 {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 9px;
+      font-weight: 700;
+    }
+
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .combo-cell {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 3px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+    }
+
+    .combo-cell .ch {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-bright);
+    }
+
+    .combo-cell .ms {
+      font-size: 8px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .combo-cell.mastered {
+      border-color: var(--good);
+    }
+
+    .combo-cell.mastered .ch {
+      color: var(--good);
+    }
+
+    .combo-cell.weak {
+      border-color: var(--bad);
+    }
+
+    .combo-cell.weak .ch {
+      color: var(--bad);
+    }
+
+    .combo-cell.medium {
+      border-color: var(--warn);
+    }
+
+    .calendar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .cal-day {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-family: ui-monospace, monospace;
+      color: var(--text-dim);
+    }
+
+    .cal-day.full {
+      background: var(--good);
+      border-color: var(--good);
+      color: var(--bg);
+    }
+
+    .cal-day.partial {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: var(--bg);
+    }
+
+    .cal-day.today-marker {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .goal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    #goal-input {
+      width: 48px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 6px;
+      color: var(--text);
+      font-size: 11px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+    }
+
+    .error-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .err-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .err-ch {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-bright);
+      width: 24px;
+      text-align: center;
+    }
+
+    .err-track {
+      flex: 1;
+      height: 8px;
+      background: var(--panel-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .err-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--bad);
+    }
+
+    .err-count {
+      font-size: 9px;
+      color: var(--text-dim);
+      width: 52px;
+      text-align: right;
+    }
+
+    .timing-history {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 54px;
+    }
+
+    .th-bar {
+      flex: 1;
+      border-radius: 2px 2px 0 0;
+      min-height: 2px;
+    }
+
+    .session-log {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .session-log .log-entry {
+      padding: 3px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-log .log-entry:last-child {
+      border-bottom: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 11px;
+      padding: 14px;
+    }
+
+    .exercise-meta {
+      font-size: 9px;
+      color: var(--text-dim);
+      margin-top: 3px;
+      letter-spacing: 2px;
+      font-family: ui-monospace, monospace;
+      text-align: center;
+    }
+
+    .flash-correct {
+      animation: pulseGood 0.3s ease-out;
+    }
+
+    .flash-wrong {
+      animation: pulseBad 0.3s ease-out;
+    }
+
+    @keyframes pulseGood {
+
+      0%,
+      100% {
+        background: var(--panel-2);
+      }
+
+      50% {
+        background: rgba(123, 230, 129, .15);
+      }
+    }
+
+    @keyframes pulseBad {
+
+      0%,
+      100% {
+        background: var(--panel-2);
+      }
+
+      50% {
+        background: rgba(255, 122, 138, .25);
+      }
+    }
+
+    .notif {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--panel);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      z-index: 100;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translate(-50%, 20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+    }
+
+    .legend-row {
+      font-size: 9px;
+      color: var(--text-dim);
+      margin-top: 6px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .mem-badge {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: var(--good);
+      font-family: ui-monospace, monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <header>
+      <h1>SOFLE COMBO TRAINER v3</h1>
+      <div class="subtitle">TRUE MEMORY · SELECTABLE PHASES · NUM &amp; SYM MAP TRAINERS</div>
+      <div class="mem-badge" id="mem-badge"></div>
+    </header>
+
+    <div class="mode-tabs">
+      <div class="tab active" data-mode="adaptive">ADAPTIVE</div>
+      <div class="tab" data-mode="combos">COMBOS</div>
+      <div class="tab" data-mode="punctuation">PUNCT</div>
+      <div class="tab" data-mode="phrases">PHRASES</div>
+      <div class="tab" data-mode="code">CODE</div>
+      <div class="tab" data-mode="warmup">WARM-UP</div>
+      <div class="tab phases-tab" data-mode="phases">PHASES</div>
+      <div class="tab ngram-tab" data-mode="ngram">NGRAM</div>
+      <div class="tab num-tab" data-mode="nummap">NUM MAP</div>
+      <div class="tab sym-tab" data-mode="symmap">SYM MAP</div>
+    </div>
+
+    <div class="phase-strip hidden" id="phase-strip">
+      <div class="phase-nodes" id="phase-nodes"></div>
+      <div class="phase-info">
+        <div class="phase-name" id="phase-name">PHASE 1 · HOME ROW</div>
+        <div class="phase-desc" id="phase-desc"></div>
+        <div class="phase-steps" id="phase-steps"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:160px;">
+        <div class="phase-progress" style="display:flex;flex-direction:column;gap:3px;">
+          <div style="font-size:9px;color:var(--text-dim);letter-spacing:1.5px;" class="phase-prog-label">0/20
+            qualifying prompts</div>
+          <div style="width:140px;height:5px;background:var(--panel-2);border-radius:3px;overflow:hidden;">
+            <div class="phase-prog-fill"
+              style="height:100%;width:0%;background:var(--phase-c);border-radius:3px;transition:width 0.4s;"></div>
+          </div>
+        </div>
+        <button class="phase-advance-btn" id="phase-advance-btn">ADVANCE PHASE →</button>
+      </div>
+    </div>
+
+    <div class="drill-card">
+      <div class="prompt-label" id="prompt-label">TYPE THIS · BLUE = GRID · RED = TARGET</div>
+      <div class="vector-strip" id="vector-strip"></div>
+
+      <div class="timing-display" id="timing-display">
+        <div class="timing-label">LAST PROMPT · PER-CHARACTER TIMING</div>
+        <div class="timing-bars" id="timing-bars"></div>
+      </div>
+
+      <div class="exercise-meta" id="exercise-meta"></div>
+
+      <div class="input-wrap">
+        <input type="text" id="input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          placeholder="start typing">
+        <div class="stats-bar">
+          <div class="stat">
+            <div class="stat-value" id="stat-wpm">0</div>
+            <div class="stat-label">WPM</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-acc">100%</div>
+            <div class="stat-label">ACC</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-streak">0</div>
+            <div class="stat-label">STREAK</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-session">0</div>
+            <div class="stat-label">DONE</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-due">0</div>
+            <div class="stat-label">DUE</div>
+          </div>
+        </div>
+        <div class="goal-bar-wrap" style="width:100%;max-width:520px;">
+          <div class="goal-bar-label" id="goal-bar-label">TODAY: 0 / 30</div>
+          <div class="goal-bar-track">
+            <div class="goal-bar-fill" id="goal-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="btn-next">NEXT (esc)</button>
+        <button id="btn-blind">BLIND MODE: OFF</button>
+        <button id="btn-reset">RESET SESSION</button>
+        <button id="btn-export">EXPORT DATA</button>
+        <button id="btn-import">IMPORT DATA</button>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--good)"></span>correct</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--bad)"></span>wrong</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--vec-red)"></span>target</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--vec-blue)"></span>grid</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--num-c)"></span>NUM layer (hold
+          T4)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--sym-c)"></span>SYM layer (hold
+          T5)</span>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="dashboard-panel">
+        <h3>COMBO MASTERY MAP</h3>
+        <div class="combo-grid" id="combo-grid"></div>
+        <div class="legend-row">
+          <span style="color:var(--good)">●</span> &lt;400ms ·
+          <span style="color:var(--warn)">●</span> learning ·
+          <span style="color:var(--bad)">●</span> &gt;800ms
+        </div>
+      </div>
+      <div class="dashboard-panel">
+        <h3>DAILY GOAL</h3>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="goal-input-row">
+          Goal: <input type="number" id="goal-input" min="5" max="200" value="30"> prompts/day
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="dashboard-panel">
+        <h3>SESSION TIMING HISTORY</h3>
+        <div class="timing-history" id="timing-history">
+          <div class="empty-state" style="font-size:10px">Complete prompts to see timing trend</div>
+        </div>
+        <div class="legend-row">
+          <span style="color:var(--good)">●</span> &lt;300ms ·
+          <span style="color:var(--warn)">●</span> 300-600ms ·
+          <span style="color:var(--bad)">●</span> &gt;600ms
+        </div>
+      </div>
+      <div class="dashboard-panel">
+        <h3>CHARACTER ERROR ANALYSIS</h3>
+        <div class="error-bars" id="error-bars">
+          <div class="empty-state" style="font-size:10px">Error patterns will appear here</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard phase-history-row" style="grid-template-columns:1fr;display:none;">
+      <div class="dashboard-panel">
+        <h3>PHASE TRAINING HISTORY</h3>
+        <div id="phase-history-log"
+          style="font-family:ui-monospace,monospace;font-size:11px;color:var(--text-dim);max-height:120px;overflow-y:auto;">
+          <div class="empty-state" style="font-size:10px;">Phase changes will appear here</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard" style="grid-template-columns:1fr">
+      <div class="dashboard-panel">
+        <h3>ACTIVITY LOG</h3>
+        <div class="session-log" id="session-log">
+          <div class="empty-state">Type to begin tracking</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════
+    // CORPUS
+    // ═══════════════════════════════════════════════════════════
+    const CORPUS = {
+      word_lists: {
+        "V": ["have", "over", "very", "never", "every", "live", "love", "give", "move", "voice", "value", "view", "serve", "leave", "evolve", "observe", "involve", "available", "verify", "verbal", "video", "volume", "visible", "velocity", "venture", "vector", "vintage", "virtual", "develop", "driver", "silver"],
+        "K": ["make", "take", "work", "like", "look", "ask", "think", "know", "walk", "talk", "thank", "kind", "keep", "key", "book", "kick", "lock", "pick", "rock", "stack", "track", "kernel", "kitchen", "kingdom", "keyboard", "knowledge", "package", "broken", "market", "network", "thinking"],
+        "X": ["next", "box", "six", "tax", "mix", "fix", "max", "extra", "exit", "index", "expert", "export", "exact", "maximum", "matrix", "complex", "context", "example", "exchange", "extreme", "oxygen", "flexible", "execute", "expand", "extend", "experience", "explain", "explore"],
+        "J": ["just", "join", "job", "jump", "json", "java", "enjoy", "major", "project", "object", "subject", "reject", "inject", "adjust", "journal", "jacket", "journey", "junior", "jungle", "juice", "junction", "justify", "judge", "jury"],
+        "Z": ["zero", "zone", "size", "maze", "doze", "realize", "organize", "analyze", "optimize", "visualize", "zigzag", "frozen", "puzzle", "pizza", "wizard", "dozen", "lazy", "amazing", "crazy", "fuzzy", "horizon", "magazine", "recognize", "authorize", "minimize"],
+        "Q": ["queue", "quick", "quiet", "quite", "quest", "query", "equal", "quote", "quirk", "quiz", "squad", "square", "qualify", "quality", "quantity", "question", "request", "require", "inquiry", "unique", "liquid", "frequent", "sequence", "adequate", "acquire", "technique", "quotient"],
+        "?": ["how are you?", "what is this?", "where did it go?", "who knows?", "why now?", "can we?", "do you think so?", "really?", "is that right?", "what next?"],
+        "\"": ["\"hello\"", "\"yes\"", "she said \"no\"", "he wrote \"done\"", "\"true\"", "\"false\"", "\"start\"", "\"end\""],
+        ":": ["time: now", "name: alice", "note: read it", "key: value", "log: started", "todo: ship it", "def main():", "class Node:", "if x: y"],
+        "/": ["a/b", "true/false", "on/off", "in/out", "/home/user", "/var/log", "src/main", "either/or", "yes/no"]
+      },
+      phase1: ["one", "ten", "tan", "net", "not", "ton", "oat", "eat", "tea", "ant", "ate", "toe", "eon", "tote", "neon", "note", "tone", "neat", "teen", "ante", "atone", "anon", "onto", "none", "tent", "tenet", "noon", "annex"],
+      phase2: ["the", "that", "this", "with", "from", "have", "they", "would", "there", "their", "which", "been", "more", "will", "when", "were", "what", "your", "said", "each", "other", "about", "some", "into", "time", "could", "these", "look", "most", "over", "such", "also", "back", "after", "come", "its", "well", "only", "think", "know", "good", "work", "part", "play", "help", "turn", "much", "move", "hand", "high", "place", "hold", "real", "life", "feel", "fact", "read", "need", "open", "land", "both", "mile", "late", "light", "road", "blue", "full", "cost", "told", "form", "heat", "plan", "rate", "care", "lead", "walk", "left", "long", "step", "stop"],
+      phase3: {
+        V: ["have", "give", "live", "love", "very", "over", "ever", "move", "view", "voice", "every", "evolve", "serve", "drive", "prove", "brave", "curve", "above", "value", "involve", "develop", "silver", "verify"],
+        VK: ["make", "take", "like", "look", "work", "think", "know", "very", "have", "live", "kind", "keep", "key", "book", "voice", "walk", "talk", "thank", "value", "evolve"],
+        VKX: ["next", "fix", "box", "six", "tax", "mix", "max", "extra", "exit", "expert", "complex", "matrix", "index", "exact", "maximum", "have", "very", "make", "like", "evolve", "kind", "example"],
+        VKXJ: ["just", "join", "job", "jump", "enjoy", "major", "project", "object", "adjust", "very", "have", "make", "complex", "next", "kind", "live", "voice", "judge", "journey", "jungle"],
+        VKXJZ: ["zero", "zone", "size", "maze", "realize", "optimize", "very", "have", "make", "just", "next", "complex", "amazing", "analyze", "lazy", "frozen", "puzzle", "dozen", "look", "work"],
+        VKXJZQ: ["quick", "quiet", "quite", "quest", "query", "equal", "quote", "unique", "qualify", "request", "require", "sequence", "very", "have", "make", "just", "zero", "next", "complex", "amazing", "liquid", "frequent"]
+      },
+      phrases_high_combo: ["every move is observable", "we have evolved every voice", "just verify the unique sequence", "the maximum index is exact", "next quarter we acquire equipment", "the keyboard analyzes the keystrokes", "optimize the matrix and visualize results", "execute the example sequence quickly", "the experiment requires unique objects", "recognize the pattern and adjust", "package the project and ship the box", "verify the kernel knows the key", "a quick brown fox jumps over the lazy dog", "pack my box with five dozen liquor jugs", "jinxed wizards pluck ivy from the big quilt"],
+      phrases_base: ["the quick test", "open the door", "press the key", "read this line", "note the time", "send the file", "load the data", "set the value", "check the input", "try this method", "see the screen", "change the color", "finish the work", "find the answer", "help me think", "show the path", "list the items", "add to the list", "plan the next step", "work through it"],
+      phrases_code: ["def main():", "return result", "if not none:", "while true:", "import os", "fix this bug", "parse the input", "check the type", "set the flag", "get the value", "init the state", "load the config", "save the result", "log the error"],
+      phrases_thumb: ["go now.", "try this.", "send help.", "wait here.", "good idea.", "all done.", "right now.", "on the way."],
+      ngrams: {
+        "V": ["ve ve ve", "av av av", "ive ive ive", "ove ove ove", "very very", "give live love", "have ever serve", "ve av ive ove eve"],
+        "K": ["ke ke ke", "ak ak ak", "ake ake ake", "ink ink ink", "ook ook ook", "make take like", "work think look know", "ake ink ook ank"],
+        "X": ["ex ex ex", "ax ax ax", "ix ix ix", "next exit fix", "extra exact index", "box six tax mix", "ex ax ix ox ux"],
+        "J": ["jo jo jo", "ju ju ju", "just join job", "enjoy major project", "object adjust judge", "jo ju oj aj"],
+        "Z": ["ze ze ze", "oz oz oz", "ize ize ize", "zero zone size", "realize organize", "amazing crazy lazy", "ze oz ize aze"],
+        "Q": ["qu qu qu", "qui quo que", "quick quiet quite", "equal unique request", "qualify sequence require", "qu qui quo ique"]
+      },
+      // NUM MAP trainer: digit sequences (hold T4 to access NUM layer)
+      nummap: [
+        "13579", "24680", "12345", "67890", "112233", "456456",
+        "2026", "1984", "2001", "1776", "3600", "8080", "443", "8443",
+        "192168", "10001", "25525", "65535", "1024", "2048", "4096", "8192",
+        "31415", "27182", "16180", "14142",
+        "555 0123", "867 5309", "911", "411", "365 24 7",
+        "12 34 56", "98 76 54", "11 22 33", "10 20 30 40",
+        "3 6 9 12 15", "5 10 15 20", "7 14 21 28", "100 200 300"
+      ],
+      // SYM MAP trainer: symbol sequences (hold T5 to access SYM layer)
+      symmap: [
+        "!@#", "$%^", "( )", "[ ]", "{ }", "< >",
+        "!@#$%^", "()[]{}", "<>()", "!= ==", "+ - *", "= _ ~",
+        "\\ | /", "` ` `", "? ? ?", "\" \" \"",
+        "($)", "[!]", "{@}", "<#>", "(%)", "[^]",
+        "a=b", "x!=y", "p|q", "m&n", "$var", "#tag", "@user", "!flag",
+        "(x)", "[y]", "{z}", "<t>", "x*y", "a+b", "c-d", "e=f",
+        "~/.config", "`code`", "\"str\"", "|pipe|", "\\path\\", "?query"
+      ]
+    };
+
+    const COMBO_LIST = ['V', 'K', 'X', 'J', 'Z', 'Q', '?', '"', ':', '/'];
+
+    // ═══════════════════════════════════════════════════════════
+    // POSITION MAPS — BASE, NUM layer, SYM layer
+    // rows 1-4, cols 1-6
+    // ═══════════════════════════════════════════════════════════
+    const POSITIONS = {
+      ';': { type: 'single', row: 1, col: 1 }, 'b': { type: 'single', row: 1, col: 2 },
+      'w': { type: 'single', row: 1, col: 3 }, 'f': { type: 'single', row: 1, col: 4 },
+      'g': { type: 'single', row: 1, col: 5 }, 'y': { type: 'single', row: 1, col: 6 },
+      ',': { type: 'single', row: 2, col: 1 }, 'd': { type: 'single', row: 2, col: 2 },
+      'l': { type: 'single', row: 2, col: 3 }, 's': { type: 'single', row: 2, col: 4 },
+      'h': { type: 'single', row: 2, col: 5 }, 'i': { type: 'single', row: 2, col: 6 },
+      "'": { type: 'single', row: 3, col: 1 }, 'a': { type: 'single', row: 3, col: 2 },
+      'e': { type: 'single', row: 3, col: 3 }, 't': { type: 'single', row: 3, col: 4 },
+      'n': { type: 'single', row: 3, col: 5 }, 'o': { type: 'single', row: 3, col: 6 },
+      '.': { type: 'single', row: 4, col: 1 }, 'p': { type: 'single', row: 4, col: 2 },
+      'm': { type: 'single', row: 4, col: 3 }, 'c': { type: 'single', row: 4, col: 4 },
+      'r': { type: 'single', row: 4, col: 5 }, 'u': { type: 'single', row: 4, col: 6 },
+      'v': { type: 'combo', combo: ['A', 'E'], positions: [{ row: 3, col: 2 }, { row: 3, col: 3 }] },
+      'k': { type: 'combo', combo: ['E', 'N'], positions: [{ row: 3, col: 3 }, { row: 3, col: 5 }] },
+      'x': { type: 'combo', combo: ['S', 'H'], positions: [{ row: 2, col: 4 }, { row: 2, col: 5 }] },
+      'j': { type: 'combo', combo: ['H', 'I'], positions: [{ row: 2, col: 5 }, { row: 2, col: 6 }] },
+      'z': { type: 'combo', combo: ['.', 'P'], positions: [{ row: 4, col: 1 }, { row: 4, col: 2 }] },
+      'q': { type: 'combo', combo: [';', 'B'], positions: [{ row: 1, col: 1 }, { row: 1, col: 2 }] },
+      '?': { type: 'combo', combo: ['W', 'F'], positions: [{ row: 1, col: 3 }, { row: 1, col: 4 }] },
+      '"': { type: 'combo', combo: ['B', 'W'], positions: [{ row: 1, col: 2 }, { row: 1, col: 3 }] },
+      ':': { type: 'combo', combo: ['F', 'G'], positions: [{ row: 1, col: 4 }, { row: 1, col: 5 }] },
+      '/': { type: 'combo', combo: ['G', 'Y'], positions: [{ row: 1, col: 5 }, { row: 1, col: 6 }] },
+      ' ': { type: 'thumb', label: 'T4' }
+    };
+
+    // NUM layer: R3 = F11 1 2 3 4 5 · R4 = F12 6 7 8 9 0 (hold T4)
+    const NUM_POSITIONS = {
+      '1': { type: 'layer', layer: 'NUM', hold: 'T4', row: 3, col: 2 },
+      '2': { type: 'layer', layer: 'NUM', hold: 'T4', row: 3, col: 3 },
+      '3': { type: 'layer', layer: 'NUM', hold: 'T4', row: 3, col: 4 },
+      '4': { type: 'layer', layer: 'NUM', hold: 'T4', row: 3, col: 5 },
+      '5': { type: 'layer', layer: 'NUM', hold: 'T4', row: 3, col: 6 },
+      '6': { type: 'layer', layer: 'NUM', hold: 'T4', row: 4, col: 2 },
+      '7': { type: 'layer', layer: 'NUM', hold: 'T4', row: 4, col: 3 },
+      '8': { type: 'layer', layer: 'NUM', hold: 'T4', row: 4, col: 4 },
+      '9': { type: 'layer', layer: 'NUM', hold: 'T4', row: 4, col: 5 },
+      '0': { type: 'layer', layer: 'NUM', hold: 'T4', row: 4, col: 6 },
+      ' ': { type: 'thumb', label: 'T4' }
+    };
+
+    // SYM layer (hold T5):
+    // R1: ( [ { < > )   R2: " ` \ / | ?   R3: ! @ # $ % ^   R4: + - * = _ ~
+    const SYM_POSITIONS = {
+      '(': { type: 'layer', layer: 'SYM', hold: 'T5', row: 1, col: 1 },
+      '[': { type: 'layer', layer: 'SYM', hold: 'T5', row: 1, col: 2 },
+      '{': { type: 'layer', layer: 'SYM', hold: 'T5', row: 1, col: 3 },
+      '<': { type: 'layer', layer: 'SYM', hold: 'T5', row: 1, col: 4 },
+      '>': { type: 'layer', layer: 'SYM', hold: 'T5', row: 1, col: 5 },
+      ')': { type: 'layer', layer: 'SYM', hold: 'T5', row: 1, col: 6 },
+      '"': { type: 'layer', layer: 'SYM', hold: 'T5', row: 2, col: 1 },
+      '`': { type: 'layer', layer: 'SYM', hold: 'T5', row: 2, col: 2 },
+      '\\': { type: 'layer', layer: 'SYM', hold: 'T5', row: 2, col: 3 },
+      '/': { type: 'layer', layer: 'SYM', hold: 'T5', row: 2, col: 4 },
+      '|': { type: 'layer', layer: 'SYM', hold: 'T5', row: 2, col: 5 },
+      '?': { type: 'layer', layer: 'SYM', hold: 'T5', row: 2, col: 6 },
+      '!': { type: 'layer', layer: 'SYM', hold: 'T5', row: 3, col: 1 },
+      '@': { type: 'layer', layer: 'SYM', hold: 'T5', row: 3, col: 2 },
+      '#': { type: 'layer', layer: 'SYM', hold: 'T5', row: 3, col: 3 },
+      '$': { type: 'layer', layer: 'SYM', hold: 'T5', row: 3, col: 4 },
+      '%': { type: 'layer', layer: 'SYM', hold: 'T5', row: 3, col: 5 },
+      '^': { type: 'layer', layer: 'SYM', hold: 'T5', row: 3, col: 6 },
+      '+': { type: 'layer', layer: 'SYM', hold: 'T5', row: 4, col: 1 },
+      '-': { type: 'layer', layer: 'SYM', hold: 'T5', row: 4, col: 2 },
+      '*': { type: 'layer', layer: 'SYM', hold: 'T5', row: 4, col: 3 },
+      '=': { type: 'layer', layer: 'SYM', hold: 'T5', row: 4, col: 4 },
+      '_': { type: 'layer', layer: 'SYM', hold: 'T5', row: 4, col: 5 },
+      '~': { type: 'layer', layer: 'SYM', hold: 'T5', row: 4, col: 6 },
+      ' ': { type: 'thumb', label: 'T4' }
+    };
+
+    // Mode-aware lookup: NUM MAP / SYM MAP modes use layer maps first
+    function getPosition(ch, mode) {
+      if (mode === 'nummap') {
+        if (NUM_POSITIONS[ch]) return NUM_POSITIONS[ch];
+      }
+      if (mode === 'symmap') {
+        if (SYM_POSITIONS[ch]) return SYM_POSITIONS[ch];
+      }
+      // Letters in NUM/SYM exercises (e.g. "a=b") fall back to BASE
+      const lower = ch.toLowerCase();
+      return POSITIONS[lower] || POSITIONS[ch] || NUM_POSITIONS[ch] || SYM_POSITIONS[ch] || null;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // VECTOR GRID SVG — layer-aware coloring
+    // ═══════════════════════════════════════════════════════════
+    function generateVectorGrid(char, mode) {
+      const pos = getPosition(char, mode);
+      const W = 62, H = 46, cols = 6, rows = 4, padX = 5, padY = 4;
+      const cellW = (W - 2 * padX) / cols, cellH = (H - 2 * padY) / rows;
+      const isLayer = pos && pos.type === 'layer';
+      const layerColor = isLayer ? (pos.layer === 'NUM' ? 'var(--num-c)' : 'var(--sym-c)') : null;
+      let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="0" y="0" width="${W}" height="${H}" fill="#170e02" rx="4"${isLayer ? ` stroke="${layerColor}" stroke-width="1"` : ''}/>`;
+
+      // Home row blue vector (A-E-T-N = R3 C2-C5)
+      const hrY = padY + (3 - 1) * cellH + cellH / 2;
+      const hrX1 = padX + (2 - 1) * cellW, hrX2 = padX + 5 * cellW;
+      svg += `<line x1="${hrX1}" y1="${hrY}" x2="${hrX2}" y2="${hrY}" stroke="var(--vec-blue)" stroke-width="2" opacity="0.9" stroke-linecap="round"/>`;
+      for (let c = 2; c <= 5; c++) {
+        const cx = padX + (c - 1) * cellW + cellW / 2;
+        svg += `<circle cx="${cx}" cy="${hrY}" r="1.5" fill="var(--vec-blue)"/>`;
+      }
+
+      // Red highlights
+      if (pos && (pos.type === 'single' || pos.type === 'combo' || pos.type === 'layer')) {
+        const targets = pos.type === 'combo' ? pos.positions : [{ row: pos.row, col: pos.col }];
+        const tRows = new Set(targets.map(p => p.row));
+        const tCols = new Set(targets.map(p => p.col));
+        tRows.forEach(r => {
+          const y = padY + (r - 1) * cellH;
+          svg += `<rect x="${padX}" y="${y}" width="${W - 2 * padX}" height="${cellH}" fill="var(--vec-red-fill)" stroke="var(--vec-red)" stroke-width="1"/>`;
+        });
+        tCols.forEach(c => {
+          const x = padX + (c - 1) * cellW;
+          svg += `<rect x="${x}" y="${padY}" width="${cellW}" height="${H - 2 * padY}" fill="var(--vec-red-fill)" stroke="var(--vec-red)" stroke-width="1"/>`;
+        });
+        targets.forEach(p => {
+          const x = padX + (p.col - 1) * cellW, y = padY + (p.row - 1) * cellH;
+          svg += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="var(--vec-red)" opacity="0.7" rx="1"/>`;
+        });
+      }
+
+      // Blue grid lines
+      for (let r = 0; r <= rows; r++) { const y = padY + r * cellH; svg += `<line x1="${padX}" y1="${y}" x2="${W - padX}" y2="${y}" stroke="var(--vec-blue)" stroke-width="0.4" opacity="0.5"/>`; }
+      for (let c = 0; c <= cols; c++) { const x = padX + c * cellW; svg += `<line x1="${x}" y1="${padY}" x2="${x}" y2="${H - padY}" stroke="var(--vec-blue)" stroke-width="0.4" opacity="0.5"/>`; }
+
+      // Layer badge (small text corner: T4/T5 hold hint)
+      if (isLayer) {
+        svg += `<text x="${W - 3}" y="9" text-anchor="end" font-size="7" font-family="ui-monospace,monospace" fill="${layerColor}" font-weight="700">${pos.hold}</text>`;
+      }
+      if (pos && pos.type === 'thumb')
+        svg += `<text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-size="9" font-family="ui-monospace,monospace" fill="var(--vec-red)" font-weight="700">${pos.label}</text>`;
+      svg += '</svg>';
+      return svg;
+    }
+
+    function generateComboLabel(char, mode) {
+      const pos = getPosition(char, mode);
+      if (!pos) return '<span class="pos">?</span>';
+      if (pos.type === 'thumb') return `<span class="pos">${pos.label}</span>`;
+      if (pos.type === 'layer') return `<span class="layer-kp">${pos.hold}+R${pos.row}C${pos.col}</span>`;
+      if (pos.type === 'single') return `<span class="pos">R${pos.row}·C${pos.col}</span>`;
+      if (pos.type === 'combo') return `<span class="combo-kp">${pos.combo[0]}+${pos.combo[1]}</span>`;
+      return '';
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // TRUE PERSISTENT STORAGE
+    // Primary: localStorage (persists in your own browser forever)
+    // Secondary: window.storage (Claude artifact API when available)
+    // ═══════════════════════════════════════════════════════════
+    const STATE_KEY = 'sofle_trainer_v3';
+    let memBackend = 'none';
+
+    let state = {
+      comboStats: {}, charStats: {}, sm2Cards: {},
+      sessionCount: 0, streak: 0, log: [],
+      sessionStart: Date.now(), mode: 'adaptive',
+      phase: 1, phaseStep: 0, phaseWindow: [],
+      dailyGoal: 30, dailyHistory: [],
+      todayPrompts: 0, todayCharCount: 0, todayCorrectChars: 0,
+      todayStart: Date.now(), lastSessionDate: null,
+      blindMode: false, lastTimings: [],
+      sessionMedians: [], phaseHistory: [], phasePrompts: {}, phaseQualify: {}
+    };
+
+    function saveState() {
+      const json = JSON.stringify(state);
+      let saved = false;
+      try { localStorage.setItem(STATE_KEY, json); saved = true; memBackend = 'localStorage'; } catch (e) { }
+      try { if (window.storage) { window.storage.set(STATE_KEY, json).catch(() => { }); if (!saved) { saved = true; memBackend = 'artifact'; } } } catch (e) { }
+      if (!saved) { window._sofleState = json; memBackend = 'memory-only'; }
+      updateMemBadge();
+    }
+
+    async function loadState() {
+      let loaded = null, source = 'none';
+      // 1. localStorage first — true cross-session persistence in own browser
+      try {
+        const ls = localStorage.getItem(STATE_KEY);
+        if (ls) { loaded = JSON.parse(ls); source = 'localStorage'; }
+      } catch (e) { }
+      // 2. window.storage fallback
+      if (!loaded) {
+        try {
+          if (window.storage) {
+            const r = await window.storage.get(STATE_KEY);
+            if (r && r.value) { loaded = JSON.parse(r.value); source = 'artifact'; }
+          }
+        } catch (e) { }
+      }
+      // 3. in-memory last resort
+      if (!loaded && window._sofleState) {
+        try { loaded = JSON.parse(window._sofleState); source = 'memory'; } catch (e) { }
+      }
+      if (loaded) {
+        state = Object.assign(state, loaded);
+        state.sessionCount = 0; state.streak = 0; state.sessionStart = Date.now();
+        const today = new Date().toDateString();
+        if (state.lastSessionDate !== today) {
+          if (state.lastSessionDate && state.todayPrompts > 0)
+            state.dailyHistory.push({ date: state.lastSessionDate, count: state.todayPrompts, goal: state.dailyGoal });
+          if (state.dailyHistory.length > 60) state.dailyHistory.shift();
+          state.lastSessionDate = today;
+          state.todayPrompts = 0; state.todayCharCount = 0; state.todayCorrectChars = 0; state.todayStart = Date.now();
+        }
+      }
+      if (!state.lastSessionDate) state.lastSessionDate = new Date().toDateString();
+      memBackend = source === 'none' ? 'fresh start' : source;
+      updateMemBadge();
+    }
+
+    function updateMemBadge() {
+      const el = document.getElementById('mem-badge');
+      if (!el) return;
+      const labels = {
+        'localStorage': '✓ MEMORY: BROWSER LOCALSTORAGE (PERSISTS ACROSS DAYS)',
+        'artifact': '✓ MEMORY: ARTIFACT STORAGE',
+        'memory': '⚠ MEMORY: SESSION ONLY — DATA LOST ON CLOSE',
+        'memory-only': '⚠ MEMORY: SESSION ONLY — DATA LOST ON CLOSE',
+        'fresh start': 'NEW PROFILE — MEMORY WILL PERSIST IN THIS BROWSER'
+      };
+      el.textContent = labels[memBackend] || '';
+      el.style.color = memBackend.startsWith('memory') ? 'var(--warn)' : 'var(--good)';
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // SM-2
+    // ═══════════════════════════════════════════════════════════
+    function sm2Quality(acc, medianMs) {
+      if (acc >= 1.0 && medianMs < 300) return 5;
+      if (acc >= 0.97 && medianMs < 450) return 4;
+      if (acc >= 0.93) return 3;
+      if (acc >= 0.80) return 2;
+      return 1;
+    }
+    function sm2Update(card, q) {
+      if (q < 3) { card.reps = 0; card.interval = 1; }
+      else {
+        if (card.reps === 0) card.interval = 1;
+        else if (card.reps === 1) card.interval = 6;
+        else card.interval = Math.round(card.interval * card.ef);
+        card.reps++;
+      }
+      card.ef = Math.max(1.3, card.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+      card.nextReview = Date.now() + card.interval * 86400000;
+    }
+    function sm2Register(word) { if (!state.sm2Cards[word]) state.sm2Cards[word] = { reps: 0, interval: 1, ef: 2.5, nextReview: Date.now(), word }; }
+    function sm2Complete(word, acc, medianMs) { if (state.sm2Cards[word]) sm2Update(state.sm2Cards[word], sm2Quality(acc, medianMs)); }
+    function sm2GetDue() {
+      const now = Date.now();
+      return Object.entries(state.sm2Cards).filter(([, c]) => c.nextReview <= now)
+        .sort((a, b) => a[1].nextReview - b[1].nextReview).slice(0, 5).map(([w]) => w);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // COMBO MASTERY
+    // ═══════════════════════════════════════════════════════════
+    function comboMastery(c) {
+      const s = state.comboStats[c];
+      if (!s || !s.times || s.times.length === 0) return null;
+      const sorted = [...s.times].sort((a, b) => a - b);
+      return sorted[Math.floor(sorted.length / 2)] + (s.errors * 200);
+    }
+    function comboPriority(c) {
+      const s = state.comboStats[c];
+      if (!s || !s.times || s.times.length < 3) return 1.5;
+      const m = comboMastery(c);
+      if (m === null) return 1.5;
+      if (m > 800) return 1.4; if (m > 500) return 1.0; if (m > 350) return 0.6; return 0.3;
+    }
+    function recordComboResult(c, time, hadError) {
+      if (!state.comboStats[c]) state.comboStats[c] = { times: [], attempts: 0, errors: 0 };
+      const s = state.comboStats[c]; s.attempts++;
+      if (hadError) s.errors++;
+      s.times.push(time); if (s.times.length > 10) s.times.shift();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // PHASES — fully selectable
+    // ═══════════════════════════════════════════════════════════
+    const PHASE_DEFS = [
+      { id: 1, name: 'HOME ROW', desc: 'A E T N O — building the map', words: () => CORPUS.phase1 },
+      { id: 2, name: 'ALL ROWS', desc: 'Full keyboard — no rare combos', words: () => CORPUS.phase2 },
+      { id: 3, name: 'COMBO INTRO', desc: 'One combo at a time', words: () => phaseThreeWords() },
+      { id: 4, name: 'ADAPTIVE', desc: 'Full adaptive — all combos mixed', words: null },
+      { id: 5, name: 'NATURAL TEXT', desc: 'Phrases and code — try blind mode', words: () => [...CORPUS.phrases_high_combo, ...CORPUS.phrases_code] },
+    ];
+    const PHASE3_STEPS = ['V', 'VK', 'VKX', 'VKXJ', 'VKXJZ', 'VKXJZQ'];
+
+    function phaseThreeWords() {
+      const key = PHASE3_STEPS[Math.min(state.phaseStep, PHASE3_STEPS.length - 1)];
+      return CORPUS.phase3[key] || CORPUS.phase3['V'];
+    }
+    function phaseLabel() {
+      if (state.phase === 3) {
+        const step = PHASE3_STEPS[Math.min(state.phaseStep, PHASE3_STEPS.length - 1)];
+        return `PHASE 3 · COMBOS: ${step}`;
+      }
+      return `PHASE ${state.phase} · ${PHASE_DEFS[state.phase - 1].name}`;
+    }
+    function phaseDesc() {
+      if (state.phase === 3) {
+        const step = PHASE3_STEPS[Math.min(state.phaseStep, PHASE3_STEPS.length - 1)];
+        return `Drilling ${[...step].join(', ')} — ${[...step].length} of 6 combos`;
+      }
+      return PHASE_DEFS[state.phase - 1].desc;
+    }
+    function checkPhaseAdvance() {
+      const pk = `p${state.phase}_s${state.phaseStep}`;
+      return (state.phaseQualify[pk] || 0) >= 20;
+    }
+    function logPhaseChange(fromPhase, fromStep, how) {
+      state.phaseHistory.push({ date: new Date().toDateString(), fromPhase, fromStep, toPhase: state.phase, toStep: state.phaseStep, how });
+      if (state.phaseHistory.length > 50) state.phaseHistory.shift();
+    }
+    function advancePhase() {
+      const fp = state.phase, fs = state.phaseStep;
+      if (state.phase === 3) {
+        if (state.phaseStep < PHASE3_STEPS.length - 1) { state.phaseStep++; }
+        else { state.phase = 4; state.phaseStep = 0; }
+      } else if (state.phase < 5) state.phase++;
+      logPhaseChange(fp, fs, 'advance');
+    }
+    // Direct selection — click any phase node
+    function selectPhase(p) {
+      if (p === state.phase) return;
+      const fp = state.phase, fs = state.phaseStep;
+      state.phase = p; state.phaseStep = 0;
+      logPhaseChange(fp, fs, 'select');
+    }
+    // Direct selection of a Phase-3 sub-step
+    function selectPhaseStep(s) {
+      if (state.phase !== 3 || s === state.phaseStep) return;
+      const fp = state.phase, fs = state.phaseStep;
+      state.phaseStep = s;
+      logPhaseChange(fp, fs, 'select');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // EXERCISE GENERATION
+    // ═══════════════════════════════════════════════════════════
+    function randFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function pickCombo() {
+      const combos = COMBO_LIST.filter(c => CORPUS.word_lists[c]);
+      const weighted = [];
+      for (const c of combos) { const p = comboPriority(c); const s = Math.max(1, Math.round(p * 10)); for (let i = 0; i < s; i++)weighted.push(c); }
+      return weighted[Math.floor(Math.random() * weighted.length)];
+    }
+
+    function generateExercise() {
+      const mode = state.mode;
+      let text = null, target = null, isSM2 = false;
+
+      if (!['warmup', 'ngram', 'phases', 'nummap', 'symmap'].includes(mode)) {
+        const due = sm2GetDue();
+        if (due.length > 0 && Math.random() < 0.2) { text = randFrom(due); isSM2 = true; }
+      }
+
+      if (!text) {
+        switch (mode) {
+          case 'phases': {
+            const def = PHASE_DEFS[state.phase - 1];
+            if (state.phase === 4) text = randFrom(CORPUS.phrases_high_combo);
+            else if (def.words) text = randFrom(def.words());
+            else text = randFrom(CORPUS.phrases_base);
+            break;
+          }
+          case 'ngram': {
+            const c = pickCombo();
+            text = randFrom(CORPUS.ngrams[c] || CORPUS.ngrams['V']); target = c;
+            break;
+          }
+          case 'nummap': { text = randFrom(CORPUS.nummap); break; }
+          case 'symmap': { text = randFrom(CORPUS.symmap); break; }
+          case 'combos': { const c = pickCombo(); text = randFrom(CORPUS.word_lists[c]); target = c; break; }
+          case 'punctuation': {
+            const p = randFrom(['?', '"', ':', '/']);
+            text = randFrom(CORPUS.word_lists[p]); target = p; break;
+          }
+          case 'phrases': { text = randFrom([...CORPUS.phrases_high_combo, ...CORPUS.phrases_base, ...CORPUS.phrases_thumb]); break; }
+          case 'code': { text = randFrom(CORPUS.phrases_code); break; }
+          case 'warmup': {
+            text = randFrom(['the cat', 'a dog', 'red sun', 'cold rain', 'tall man', 'green tree', 'open it', 'close that', 'fast move', 'slow down', 'come here', 'go away', 'set it', 'reset it', 'run it', 'stop it', 'try it', 'fix it']);
+            break;
+          }
+          default: {
+            if (Math.random() < 0.6) { const c = pickCombo(); text = randFrom(CORPUS.word_lists[c]); target = c; }
+            else if (Math.random() < 0.7) text = randFrom(CORPUS.phrases_high_combo);
+            else text = randFrom(CORPUS.phrases_base);
+          }
+        }
+      }
+      if (!text) text = randFrom(CORPUS.phrases_base);
+      if (!['nummap', 'symmap'].includes(mode)) sm2Register(text);
+      return { text, target, isSM2 };
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // GAME LOOP
+    // ═══════════════════════════════════════════════════════════
+    let currentExercise = null;
+    let promptShowTime = 0, firstCharTime = 0;
+    let errorCount = 0, hadErrorInExercise = false;
+    let charTimestamps = [], lastTypedLength = 0;
+
+    const $vectorStrip = document.getElementById('vector-strip');
+    const $input = document.getElementById('input');
+    const $timingDisplay = document.getElementById('timing-display');
+    const $timingBars = document.getElementById('timing-bars');
+    const $sessionLog = document.getElementById('session-log');
+    const $comboGrid = document.getElementById('combo-grid');
+    const $exerciseMeta = document.getElementById('exercise-meta');
+    const $phaseStrip = document.getElementById('phase-strip');
+    const $phaseName = document.getElementById('phase-name');
+    const $phaseDesc = document.getElementById('phase-desc');
+    const $phaseNodes = document.getElementById('phase-nodes');
+    const $phaseSteps = document.getElementById('phase-steps');
+    const $phaseAdvBtn = document.getElementById('phase-advance-btn');
+    const $goalBarFill = document.getElementById('goal-bar-fill');
+    const $goalBarLabel = document.getElementById('goal-bar-label');
+    const $goalInput = document.getElementById('goal-input');
+    const $btnBlind = document.getElementById('btn-blind');
+    const $promptLabel = document.getElementById('prompt-label');
+
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function renderVectorStrip(text, typedCount, hasError) {
+      let html = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        let cls = 'pending';
+        if (i < typedCount) cls = 'typed';
+        else if (i === typedCount && hasError) cls = 'wrong';
+        else if (i === typedCount) cls = 'current';
+        const blockClass = (i === typedCount) ? 'char-block current' : 'char-block';
+        const displayCh = ch === ' ' ? '⎵' : esc(ch);
+        html += `<div class="${blockClass}">
+      <div class="vector-grid">${generateVectorGrid(ch, state.mode)}</div>
+      <div class="char-letter ${cls}">${displayCh}</div>
+      <div class="combo-label">${generateComboLabel(ch, state.mode)}</div>
+    </div>`;
+      }
+      $vectorStrip.innerHTML = html;
+    }
+
+    function renderTimingBars(text, timings) {
+      if (!timings || timings.length === 0) { $timingDisplay.classList.remove('visible'); return; }
+      const maxMs = Math.max(...timings, 600);
+      let html = '';
+      for (let i = 0; i < Math.min(text.length, timings.length); i++) {
+        const ms = timings[i];
+        const h = Math.max(3, Math.round((ms / maxMs) * 36));
+        const color = ms < 300 ? 'var(--good)' : ms < 600 ? 'var(--warn)' : 'var(--bad)';
+        const ch = text[i] === ' ' ? '⎵' : esc(text[i]);
+        html += `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:12px;">
+      <div class="timing-bar" style="height:${h}px;background:${color};width:100%;"></div>
+      <div class="timing-bar-label">${ch}</div>
+    </div>`;
+      }
+      $timingBars.innerHTML = html;
+      $timingDisplay.classList.add('visible');
+    }
+
+    function newExercise() {
+      currentExercise = generateExercise();
+      promptShowTime = Date.now(); firstCharTime = 0;
+      hadErrorInExercise = false; errorCount = 0;
+      charTimestamps = []; lastTypedLength = 0;
+
+      if (state.blindMode) $vectorStrip.classList.add('blind-active');
+      else $vectorStrip.classList.remove('blind-active');
+
+      // Layer-mode prompt hint
+      if (state.mode === 'nummap') $promptLabel.textContent = 'HOLD T4 (SPC THUMB) FOR NUM LAYER · TYPE THE DIGITS';
+      else if (state.mode === 'symmap') $promptLabel.textContent = 'HOLD T5 (BSP THUMB) FOR SYM LAYER · TYPE THE SYMBOLS';
+      else $promptLabel.textContent = 'TYPE THIS · BLUE = GRID · RED = TARGET';
+
+      renderVectorStrip(currentExercise.text, 0, false);
+      $input.value = ''; $input.focus();
+
+      let meta = `MODE: ${state.mode.toUpperCase()}`;
+      if (currentExercise.target) meta += ` · DRILLING: ${currentExercise.target}`;
+      if (currentExercise.isSM2) meta += ` · SM-2 REVIEW`;
+      const due = sm2GetDue().length;
+      if (due > 0) meta += ` · ${due} DUE`;
+      $exerciseMeta.textContent = meta;
+      document.getElementById('stat-due').textContent = due;
+    }
+
+    function completeExercise() {
+      const elapsed = Date.now() - (firstCharTime || promptShowTime);
+      const text = currentExercise.text;
+      const chars = text.length;
+
+      const timings = [];
+      if (charTimestamps.length > 0) {
+        timings.push(charTimestamps[0] - (firstCharTime || promptShowTime));
+        for (let i = 1; i < charTimestamps.length; i++) timings.push(charTimestamps[i] - charTimestamps[i - 1]);
+      }
+      state.lastTimings = timings;
+      const medianMs = timings.length > 0 ? (() => { const s = [...timings].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; })() : elapsed;
+
+      state.sessionCount++; state.todayPrompts++;
+      state.todayCharCount += chars;
+      state.todayCorrectChars += chars - errorCount;
+      if (errorCount === 0) state.streak++; else state.streak = 0;
+
+      const acc = (chars - errorCount) / Math.max(1, chars);
+      if (!['nummap', 'symmap'].includes(state.mode)) sm2Complete(text, acc, medianMs);
+      if (currentExercise.target) recordComboResult(currentExercise.target, elapsed, hadErrorInExercise);
+
+      if (state.mode === 'phases') {
+        const pk = `p${state.phase}_s${state.phaseStep}`;
+        state.phasePrompts[pk] = (state.phasePrompts[pk] || 0) + 1;
+        // Monotonic qualifying counter — a good prompt adds one,
+        // a mistake simply doesn't count (never subtracts).
+        if (acc >= 0.95 && medianMs < 600) {
+          state.phaseQualify[pk] = (state.phaseQualify[pk] || 0) + 1;
+        }
+      }
+
+      state.sessionMedians.push(medianMs);
+      if (state.sessionMedians.length > 30) state.sessionMedians.shift();
+
+      const wpm = Math.round((chars / 5) / (elapsed / 60000));
+      state.log.unshift({
+        text: text.length > 26 ? text.substring(0, 23) + '...' : text,
+        wpm, acc: Math.round(acc * 100), ms: elapsed, medianMs: Math.round(medianMs),
+        target: currentExercise.target, isSM2: currentExercise.isSM2, mode: state.mode
+      });
+      if (state.log.length > 50) state.log.pop();
+
+      renderTimingBars(text, timings);
+
+      if (state.mode === 'phases') {
+        if (checkPhaseAdvance()) $phaseAdvBtn.classList.add('ready');
+        else $phaseAdvBtn.classList.remove('ready');
+      }
+
+      errorCount = 0;
+      updateUI();
+      saveState();
+
+      $vectorStrip.parentElement.classList.add('flash-correct');
+      setTimeout(() => {
+        $vectorStrip.parentElement.classList.remove('flash-correct');
+        newExercise();
+      }, 260);
+    }
+
+    function handleInput() {
+      if (!currentExercise) return;
+      const value = $input.value;
+      const target = currentExercise.text;
+      if (firstCharTime === 0 && value.length > 0) firstCharTime = Date.now();
+
+      if (value.length > lastTypedLength) {
+        charTimestamps.push(Date.now());
+        const ch = target[value.length - 1];
+        if (ch) {
+          if (!state.charStats[ch]) state.charStats[ch] = { errors: 0, total: 0 };
+          state.charStats[ch].total++;
+        }
+      }
+      lastTypedLength = value.length;
+
+      let firstError = -1;
+      for (let i = 0; i < value.length; i++) {
+        if (i >= target.length || value[i] !== target[i]) { firstError = i; break; }
+      }
+      if (firstError === -1 && value.length === target.length) { completeExercise(); return; }
+      if (firstError >= 0) {
+        hadErrorInExercise = true; errorCount++;
+        const ch = target[firstError];
+        if (ch) {
+          if (!state.charStats[ch]) state.charStats[ch] = { errors: 0, total: 0 };
+          state.charStats[ch].errors++;
+        }
+        renderVectorStrip(target, firstError, true);
+        $vectorStrip.parentElement.classList.add('flash-wrong');
+        setTimeout(() => $vectorStrip.parentElement.classList.remove('flash-wrong'), 140);
+        return;
+      }
+      renderVectorStrip(target, value.length, false);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // UI UPDATES
+    // ═══════════════════════════════════════════════════════════
+    function updateUI() {
+      const wpm = state.todayCharCount > 0 ? Math.round((state.todayCorrectChars / 5) / Math.max(0.1, (Date.now() - state.todayStart) / 60000)) : 0;
+      const acc = state.todayCharCount > 0 ? Math.round((state.todayCorrectChars / state.todayCharCount) * 100) : 100;
+      document.getElementById('stat-wpm').textContent = wpm;
+      document.getElementById('stat-wpm').className = 'stat-value ' + (wpm > 25 ? 'good' : wpm > 12 ? 'warn' : '');
+      document.getElementById('stat-acc').textContent = acc + '%';
+      document.getElementById('stat-acc').className = 'stat-value ' + (acc >= 95 ? 'good' : acc >= 85 ? 'warn' : 'bad');
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-streak').className = 'stat-value ' + (state.streak >= 10 ? 'good' : state.streak >= 5 ? 'warn' : '');
+      document.getElementById('stat-session').textContent = state.sessionCount;
+
+      const pct = Math.min(100, Math.round((state.todayPrompts / state.dailyGoal) * 100));
+      $goalBarFill.style.width = pct + '%';
+      $goalBarLabel.textContent = `TODAY: ${state.todayPrompts} / ${state.dailyGoal} · ${pct}%`;
+      if (state.todayPrompts >= state.dailyGoal) $goalBarFill.style.background = 'var(--good)';
+
+      $comboGrid.innerHTML = '';
+      for (const c of COMBO_LIST) {
+        const m = comboMastery(c);
+        const cell = document.createElement('div'); cell.className = 'combo-cell';
+        cell.innerHTML = m === null ? `<div class="ch">${c}</div><div class="ms">—</div>`
+          : `<div class="ch">${c}</div><div class="ms">${Math.round(m)}ms</div>`;
+        if (m !== null) { if (m < 400) cell.classList.add('mastered'); else if (m > 800) cell.classList.add('weak'); else cell.classList.add('medium'); }
+        $comboGrid.appendChild(cell);
+      }
+
+      updateCalendar();
+
+      const $th = document.getElementById('timing-history');
+      if (state.sessionMedians.length === 0) {
+        $th.innerHTML = '<div class="empty-state" style="font-size:10px">Complete prompts to see timing</div>';
+      } else {
+        const max = Math.max(...state.sessionMedians, 600);
+        $th.innerHTML = state.sessionMedians.slice(-30).map(ms => {
+          const h = Math.max(3, Math.round((ms / max) * 52));
+          const color = ms < 300 ? 'var(--good)' : ms < 600 ? 'var(--warn)' : 'var(--bad)';
+          return `<div class="th-bar" style="height:${h}px;background:${color};" title="${ms}ms"></div>`;
+        }).join('');
+      }
+
+      const $eb = document.getElementById('error-bars');
+      const errData = Object.entries(state.charStats)
+        .filter(([, v]) => v.errors > 0 && v.total > 0)
+        .map(([ch, v]) => ({ ch, rate: v.errors / v.total, errors: v.errors }))
+        .sort((a, b) => b.rate - a.rate).slice(0, 10);
+      if (errData.length === 0) {
+        $eb.innerHTML = '<div class="empty-state" style="font-size:10px">No errors recorded yet</div>';
+      } else {
+        const maxRate = errData[0].rate;
+        $eb.innerHTML = errData.map(d => {
+          const pctw = Math.round((d.rate / maxRate) * 100);
+          const displayCh = d.ch === ' ' ? 'SPC' : esc(d.ch);
+          return `<div class="err-row">
+        <div class="err-ch">${displayCh}</div>
+        <div class="err-track"><div class="err-fill" style="width:${pctw}%"></div></div>
+        <div class="err-count">${Math.round(d.rate * 100)}% (${d.errors})</div>
+      </div>`;
+        }).join('');
+      }
+
+      if (state.log.length === 0) {
+        $sessionLog.innerHTML = '<div class="empty-state">Type to begin</div>';
+      } else {
+        $sessionLog.innerHTML = state.log.slice(0, 15).map(e => {
+          const tl = e.target ? `[${e.target}] ` : '';
+          const sm2 = e.isSM2 ? '<span class="sm2-badge">SM-2</span>' : '';
+          const acl = e.acc >= 95 ? 'good' : e.acc >= 85 ? 'warn' : 'bad';
+          return `<div class="log-entry">${sm2}<span style="color:var(--text)">${esc(tl + e.text)}</span> · ${e.wpm}wpm · <span style="color:var(--${acl})">${e.acc}%</span> · ${e.medianMs}ms/ch</div>`;
+        }).join('');
+      }
+
+      // Phase strip — nodes clickable, steps clickable
+      if (state.mode === 'phases') {
+        $phaseStrip.classList.remove('hidden');
+        $phaseName.textContent = phaseLabel();
+        const pk = `p${state.phase}_s${state.phaseStep}`;
+        const goodCount = state.phaseQualify[pk] || 0;
+        const totalDone = state.phasePrompts[pk] || 0;
+        $phaseDesc.textContent = totalDone === 0
+          ? `${phaseDesc()} · fresh step`
+          : `${goodCount} qualifying · ${totalDone} total · ${phaseDesc()}`;
+
+        $phaseNodes.innerHTML = '';
+        PHASE_DEFS.forEach((p, i) => {
+          const node = document.createElement('div');
+          node.className = p.id < state.phase ? 'phase-node done' : p.id === state.phase ? 'phase-node current' : 'phase-node';
+          node.textContent = p.id;
+          node.title = `Click to select Phase ${p.id}: ${p.name}`;
+          node.addEventListener('click', () => {
+            selectPhase(p.id);
+            notify(`Phase ${p.id}: ${PHASE_DEFS[p.id - 1].name}`);
+            updateUI(); newExercise(); saveState();
+          });
+          $phaseNodes.appendChild(node);
+          if (i < PHASE_DEFS.length - 1) {
+            const arrow = document.createElement('div');
+            arrow.className = 'phase-arrow'; arrow.textContent = '›';
+            $phaseNodes.appendChild(arrow);
+          }
+        });
+
+        // Phase 3 sub-step chips
+        $phaseSteps.innerHTML = '';
+        if (state.phase === 3) {
+          PHASE3_STEPS.forEach((stepName, si) => {
+            const chip = document.createElement('div');
+            chip.className = si === state.phaseStep ? 'step-chip current' : 'step-chip';
+            chip.textContent = stepName;
+            chip.title = `Click to drill combos: ${[...stepName].join(', ')}`;
+            chip.addEventListener('click', () => {
+              selectPhaseStep(si);
+              notify(`Phase 3 · combos: ${stepName}`);
+              updateUI(); newExercise(); saveState();
+            });
+            $phaseSteps.appendChild(chip);
+          });
+        }
+
+        const $pi = $phaseStrip.querySelector('.phase-progress');
+        if ($pi) {
+          const ppct = Math.round((goodCount / 20) * 100);
+          $pi.querySelector('.phase-prog-fill').style.width = ppct + '%';
+          $pi.querySelector('.phase-prog-label').textContent = `${goodCount}/20 qualifying prompts`;
+        }
+      } else {
+        $phaseStrip.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.phase-history-row').forEach(el => {
+        el.style.display = state.mode === 'phases' ? 'grid' : 'none';
+      });
+      const $phl = document.getElementById('phase-history-log');
+      if ($phl) {
+        if (state.phaseHistory.length === 0) {
+          $phl.innerHTML = '<div class="empty-state" style="font-size:10px">Phase changes will appear here</div>';
+        } else {
+          $phl.innerHTML = [...state.phaseHistory].reverse().map(h => {
+            const from = h.fromPhase === 3 ? `P3·${PHASE3_STEPS[h.fromStep]}` : `Phase ${h.fromPhase}`;
+            const to = h.toPhase === 3 ? `P3·${PHASE3_STEPS[h.toStep]}` : `Phase ${h.toPhase}`;
+            const badge = h.how === 'select' ? ' (selected)' : '';
+            return `<div style="padding:3px 0;border-bottom:1px solid var(--border);">
+          <span style="color:var(--phase-c);font-weight:700;">${h.date}</span> · ${from} → ${to}${badge}
+        </div>`;
+          }).join('');
+        }
+      }
+
+      $btnBlind.textContent = `BLIND MODE: ${state.blindMode ? 'ON' : 'OFF'}`;
+      $btnBlind.className = state.blindMode ? 'active-toggle' : '';
+    }
+
+    function updateCalendar() {
+      const $cg = document.getElementById('calendar-grid');
+      const today = new Date().toDateString();
+      const days = [];
+      for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d.toDateString()); }
+      $cg.innerHTML = days.map(date => {
+        let count = 0, goal = state.dailyGoal;
+        if (date === today) count = state.todayPrompts;
+        else { const h = state.dailyHistory.find(h => h.date === date); if (h) { count = h.count; goal = h.goal || state.dailyGoal; } }
+        const cls = count === 0 ? 'cal-day' : count >= goal ? 'cal-day full' : 'cal-day partial';
+        const todayCls = date === today ? ' today-marker' : '';
+        return `<div class="${cls}${todayCls}" title="${date}: ${count}/${goal}">${new Date(date).getDate()}</div>`;
+      }).join('');
+    }
+
+    function notify(msg) {
+      const n = document.createElement('div'); n.className = 'notif'; n.textContent = msg;
+      document.body.appendChild(n); setTimeout(() => n.remove(), 2500);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // EVENTS
+    // ═══════════════════════════════════════════════════════════
+    $input.addEventListener('input', handleInput);
+    $input.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); state.streak = 0; newExercise(); } });
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        state.mode = t.dataset.mode;
+        newExercise(); updateUI(); saveState();
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => { state.streak = 0; newExercise(); });
+
+    $btnBlind.addEventListener('click', () => {
+      state.blindMode = !state.blindMode;
+      if (state.blindMode) $vectorStrip.classList.add('blind-active');
+      else $vectorStrip.classList.remove('blind-active');
+      updateUI(); saveState();
+    });
+
+    $phaseAdvBtn.addEventListener('click', () => {
+      advancePhase(); $phaseAdvBtn.classList.remove('ready');
+      notify(`Advanced → ${phaseLabel()}`);
+      updateUI(); newExercise(); saveState();
+    });
+
+    $goalInput.addEventListener('change', () => {
+      const v = parseInt($goalInput.value) || 30;
+      state.dailyGoal = Math.max(5, Math.min(200, v));
+      $goalInput.value = state.dailyGoal;
+      updateUI(); saveState();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('Reset session stats? (mastery, SM-2, phases, and error data are preserved)')) {
+        state.sessionCount = 0; state.streak = 0; state.sessionStart = Date.now();
+        state.log = []; state.sessionMedians = [];
+        updateUI(); saveState(); newExercise(); notify('Session reset');
+      }
+    });
+
+    // Export / import for backup or moving between browsers
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sofle_trainer_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      notify('Data exported');
+    });
+
+    document.getElementById('btn-import').addEventListener('click', () => {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json';
+      inp.addEventListener('change', () => {
+        const f = inp.files[0]; if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            state = Object.assign(state, imported);
+            state.sessionCount = 0; state.streak = 0; state.sessionStart = Date.now();
+            saveState(); updateUI(); newExercise();
+            notify('Data imported successfully');
+          } catch (e) { notify('Import failed — invalid file'); }
+        };
+        reader.readAsText(f);
+      });
+      inp.click();
+    });
+
+    setInterval(updateUI, 2000);
+
+    // ═══════════════════════════════════════════════════════════
+    // BOOT
+    // ═══════════════════════════════════════════════════════════
+    (async function init() {
+      await loadState();
+      $goalInput.value = state.dailyGoal;
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.mode === state.mode);
+      });
+      if (state.mode === 'phases' && checkPhaseAdvance()) $phaseAdvBtn.classList.add('ready');
+      updateUI();
+      newExercise();
+      $input.focus();
+      const due = sm2GetDue().length;
+      const phaseMsg = state.mode === 'phases' ? ` · ${phaseLabel()}` : '';
+      notify(`Loaded (${memBackend}) · ${Object.keys(state.comboStats).length} combos · ${due} due${phaseMsg}`);
+    })();
+  </script>
+</body>
+
+</html>

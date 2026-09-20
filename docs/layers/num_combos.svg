@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+  <defs>
+    <style>
+      .bg { fill: #10131a; }
+      .panel { fill: #171c26; stroke: #30394b; stroke-width: 1.5; }
+      .key { fill: #242c3a; stroke: #7f8ca3; stroke-width: 1.4; }
+      .keytxt { fill: #f5f7fb; font: 700 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; dominant-baseline: middle; }
+      .basetxt { fill: #9fb7ff; font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; }
+      .comboLine { stroke: #ff4fd8; stroke-width: 2; stroke-linecap: round; opacity: .67; }
+      .comboDot { fill: #ff4fd8; stroke: #ffd5f5; stroke-width: 1; }
+      .comboLabel { fill: #10131a; font: 700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; dominant-baseline: middle; }
+      .comboBubble { fill: #ffd5f5; stroke: #ff4fd8; stroke-width: 1; opacity: .96; }
+      .title { fill: #ffffff; font: 800 30px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .subtitle { fill: #c5ccda; font: 14px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .legendTitle { fill: #ffffff; font: 800 18px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .legend { fill: #d9deea; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .note { fill: #aab3c4; font: 12px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .thumb { fill: #293245; stroke: #7f8ca3; stroke-width: 1.3; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1180" height="760"/>
+  <text class="title" x="50" y="42">Sofle Choc Maltron-B — _NUM layer with base combos</text>
+  <text class="subtitle" x="50" y="66">Large legends show _NUM output. Small blue labels show the _BASE key names used by combo triggers.</text>
+
+<rect class="panel" x="32" y="98" width="600" height="460" rx="18"/>
+<rect class="key" x="50" y="128" width="74" height="58" rx="12"/>
+<text class="keytxt" x="87.0" y="159.0">F1</text>
+<text class="basetxt" x="87.0" y="141">BASE ;</text>
+<rect class="key" x="134" y="110" width="74" height="58" rx="12"/>
+<text class="keytxt" x="171.0" y="141.0">F2</text>
+<text class="basetxt" x="171.0" y="123">BASE W</text>
+<rect class="key" x="218" y="88" width="74" height="58" rx="12"/>
+<text class="keytxt" x="255.0" y="119.0">F3</text>
+<text class="basetxt" x="255.0" y="101">BASE L</text>
+<rect class="key" x="302" y="80" width="74" height="58" rx="12"/>
+<text class="keytxt" x="339.0" y="111.0">F4</text>
+<text class="basetxt" x="339.0" y="93">BASE D</text>
+<rect class="key" x="386" y="92" width="74" height="58" rx="12"/>
+<text class="keytxt" x="423.0" y="123.0">F5</text>
+<text class="basetxt" x="423.0" y="105">BASE C</text>
+<rect class="key" x="470" y="110" width="74" height="58" rx="12"/>
+<text class="keytxt" x="507.0" y="141.0">F6</text>
+<text class="basetxt" x="507.0" y="123">BASE U</text>
+<rect class="key" x="50" y="196" width="74" height="58" rx="12"/>
+<text class="keytxt" x="87.0" y="227.0">F7</text>
+<text class="basetxt" x="87.0" y="209">BASE ,</text>
+<rect class="key" x="134" y="178" width="74" height="58" rx="12"/>
+<text class="keytxt" x="171.0" y="209.0">F8</text>
+<text class="basetxt" x="171.0" y="191">BASE S</text>
+<rect class="key" x="218" y="156" width="74" height="58" rx="12"/>
+<text class="keytxt" x="255.0" y="187.0">F9</text>
+<text class="basetxt" x="255.0" y="169">BASE R</text>
+<rect class="key" x="302" y="148" width="74" height="58" rx="12"/>
+<text class="keytxt" x="339.0" y="179.0">F10</text>
+<text class="basetxt" x="339.0" y="161">BASE I</text>
+<rect class="key" x="386" y="160" width="74" height="58" rx="12"/>
+<text class="keytxt" x="423.0" y="191.0">F11</text>
+<text class="basetxt" x="423.0" y="173">BASE O</text>
+<rect class="key" x="470" y="178" width="74" height="58" rx="12"/>
+<text class="keytxt" x="507.0" y="209.0">F12</text>
+<text class="basetxt" x="507.0" y="191">BASE M</text>
+<rect class="key" x="50" y="264" width="74" height="58" rx="12"/>
+<text class="keytxt" x="87.0" y="295.0">`</text>
+<text class="basetxt" x="87.0" y="277">BASE &#x27;</text>
+<rect class="key" x="134" y="246" width="74" height="58" rx="12"/>
+<text class="keytxt" x="171.0" y="277.0">LGUI</text>
+<text class="basetxt" x="171.0" y="259">BASE N</text>
+<rect class="key" x="218" y="224" width="74" height="58" rx="12"/>
+<text class="keytxt" x="255.0" y="255.0">LALT</text>
+<text class="basetxt" x="255.0" y="237">BASE H</text>
+<rect class="key" x="302" y="216" width="74" height="58" rx="12"/>
+<text class="keytxt" x="339.0" y="247.0">LCTL</text>
+<text class="basetxt" x="339.0" y="229">BASE E</text>
+<rect class="key" x="386" y="228" width="74" height="58" rx="12"/>
+<text class="keytxt" x="423.0" y="259.0">LSFT</text>
+<text class="basetxt" x="423.0" y="241">BASE T</text>
+<rect class="key" x="470" y="246" width="74" height="58" rx="12"/>
+<text class="keytxt" x="507.0" y="277.0">~</text>
+<text class="basetxt" x="507.0" y="259">BASE A</text>
+<rect class="key" x="50" y="332" width="74" height="58" rx="12"/>
+<text class="keytxt" x="87.0" y="363.0">7</text>
+<text class="basetxt" x="87.0" y="345">BASE .</text>
+<rect class="key" x="134" y="314" width="74" height="58" rx="12"/>
+<text class="keytxt" x="171.0" y="345.0">8</text>
+<text class="basetxt" x="171.0" y="327">BASE F</text>
+<rect class="key" x="218" y="292" width="74" height="58" rx="12"/>
+<text class="keytxt" x="255.0" y="323.0">9</text>
+<text class="basetxt" x="255.0" y="305">BASE G</text>
+<rect class="key" x="302" y="284" width="74" height="58" rx="12"/>
+<text class="keytxt" x="339.0" y="315.0">0</text>
+<text class="basetxt" x="339.0" y="297">BASE P</text>
+<rect class="key" x="386" y="296" width="74" height="58" rx="12"/>
+<text class="keytxt" x="423.0" y="327.0">-</text>
+<text class="basetxt" x="423.0" y="309">BASE B</text>
+<rect class="key" x="470" y="314" width="74" height="58" rx="12"/>
+<text class="keytxt" x="507.0" y="345.0">=</text>
+<text class="basetxt" x="507.0" y="327">BASE Y</text>
+<g transform="rotate(-15 237.0 393.0)">
+<rect class="thumb" x="200" y="364" width="74" height="58" rx="12"/>
+<text class="keytxt" x="237.0" y="395.0" style="font-size:14px">TRNS</text>
+</g>
+<g transform="rotate(-8 317.0 403.0)">
+<rect class="thumb" x="280" y="374" width="74" height="58" rx="12"/>
+<text class="keytxt" x="317.0" y="405.0" style="font-size:14px">TRNS</text>
+</g>
+<g transform="rotate(0 391.0 401.0)">
+<rect class="thumb" x="354" y="372" width="74" height="58" rx="12"/>
+<text class="keytxt" x="391.0" y="403.0" style="font-size:14px">TRNS</text>
+</g>
+<g transform="rotate(9 445.0 389.0)">
+<rect class="thumb" x="408" y="360" width="74" height="58" rx="12"/>
+<text class="keytxt" x="445.0" y="391.0" style="font-size:14px">TRNS</text>
+</g>
+<g transform="rotate(15 495.0 367.0)">
+<rect class="thumb" x="458" y="338" width="74" height="58" rx="12"/>
+<text class="keytxt" x="495.0" y="369.0" style="font-size:14px">MO_NAV</text>
+</g>
+<line class="comboLine" x1="255.0" y1="185.0" x2="339.0" y2="177.0"/>
+<circle class="comboDot" cx="255.0" cy="185.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="177.0" r="5"/>
+<rect class="comboBubble" x="271.4221363894199" y="185.93243208890928" width="54" height="20" rx="8"/>
+<text class="comboLabel" x="298.4221363894199" y="196.93243208890928">00 TAB</text>
+<line class="comboLine" x1="171.0" y1="207.0" x2="255.0" y2="185.0"/>
+<circle class="comboDot" cx="171.0" cy="207.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="185.0" r="5"/>
+<rect class="comboBubble" x="179.6660152040579" y="161.81569441549385" width="54" height="20" rx="8"/>
+<text class="comboLabel" x="206.6660152040579" y="172.81569441549385">01 ESC</text>
+<line class="comboLine" x1="255.0" y1="253.0" x2="339.0" y2="245.0"/>
+<circle class="comboDot" cx="255.0" cy="253.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="245.0" r="5"/>
+<rect class="comboBubble" x="266.31831824197985" y="273.8423415407883" width="68" height="20" rx="8"/>
+<text class="comboLabel" x="300.31831824197985" y="284.8423415407883">02 ENTER</text>
+<line class="comboLine" x1="339.0" y1="245.0" x2="423.0" y2="257.0"/>
+<circle class="comboDot" cx="339.0" cy="245.0" r="5"/>
+<circle class="comboDot" cx="423.0" cy="257.0" r="5"/>
+<rect class="comboBubble" x="356.12132034355966" y="226.1507575950825" width="54" height="20" rx="8"/>
+<text class="comboLabel" x="383.12132034355966" y="237.1507575950825">03 DEL</text>
+<line class="comboLine" x1="87.0" y1="293.0" x2="171.0" y2="275.0"/>
+<circle class="comboDot" cx="87.0" cy="293.0" r="5"/>
+<circle class="comboDot" cx="171.0" cy="275.0" r="5"/>
+<rect class="comboBubble" x="103.73822721827185" y="298.44506035193524" width="61" height="20" rx="8"/>
+<text class="comboLabel" x="134.23822721827185" y="309.44506035193524">04 CAPS</text>
+<line class="comboLine" x1="171.0" y1="343.0" x2="339.0" y2="313.0"/>
+<circle class="comboDot" cx="171.0" cy="343.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="313.0" r="5"/>
+<rect class="comboBubble" x="218.347327653072" y="283.5450348572031" width="61" height="20" rx="8"/>
+<text class="comboLabel" x="248.847327653072" y="294.5450348572031">05 UNDO</text>
+<line class="comboLine" x1="339.0" y1="313.0" x2="423.0" y2="325.0"/>
+<circle class="comboDot" cx="339.0" cy="313.0" r="5"/>
+<circle class="comboDot" cx="423.0" cy="325.0" r="5"/>
+<rect class="comboBubble" x="348.37867965644034" y="323.8492424049175" width="61" height="20" rx="8"/>
+<text class="comboLabel" x="378.87867965644034" y="334.8492424049175">06 COPY</text>
+<line class="comboLine" x1="423.0" y1="325.0" x2="507.0" y2="343.0"/>
+<circle class="comboDot" cx="423.0" cy="325.0" r="5"/>
+<circle class="comboDot" cx="507.0" cy="343.0" r="5"/>
+<rect class="comboBubble" x="436.23822721827185" y="299.55493964806476" width="68" height="20" rx="8"/>
+<text class="comboLabel" x="470.23822721827185" y="310.55493964806476">07 PASTE</text>
+<line class="comboLine" x1="255.0" y1="321.0" x2="423.0" y2="325.0"/>
+<circle class="comboDot" cx="255.0" cy="321.0" r="5"/>
+<circle class="comboDot" cx="423.0" cy="325.0" r="5"/>
+<rect class="comboBubble" x="311.1669027718799" y="347.99008358104476" width="54" height="20" rx="8"/>
+<text class="comboLabel" x="338.1669027718799" y="358.99008358104476">08 CUT</text>
+<line class="comboLine" x1="87.0" y1="361.0" x2="171.0" y2="343.0"/>
+<circle class="comboDot" cx="87.0" cy="361.0" r="5"/>
+<circle class="comboDot" cx="171.0" cy="343.0" r="5"/>
+<rect class="comboBubble" x="77.8570636690369" y="327.33296378883887" width="96" height="20" rx="8"/>
+<text class="comboLabel" x="125.8570636690369" y="338.33296378883887">09 SELECT ALL</text>
+<line class="comboLine" x1="171.0" y1="275.0" x2="339.0" y2="245.0"/>
+<circle class="comboDot" cx="171.0" cy="275.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="245.0" r="5"/>
+<rect class="comboBubble" x="228.8947659620914" y="274.61068938771206" width="61" height="20" rx="8"/>
+<text class="comboLabel" x="259.3947659620914" y="285.61068938771206">10 BSPC</text>
+<line class="comboLine" x1="171.0" y1="343.0" x2="255.0" y2="321.0"/>
+<circle class="comboDot" cx="171.0" cy="343.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="321.0" r="5"/>
+<rect class="comboBubble" x="182.1324212856811" y="288.1419721816914" width="44" height="20" rx="8"/>
+<text class="comboLabel" x="204.1324212856811" y="299.1419721816914">11 K</text>
+<line class="comboLine" x1="255.0" y1="321.0" x2="339.0" y2="313.0"/>
+<circle class="comboDot" cx="255.0" cy="321.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="313.0" r="5"/>
+<rect class="comboBubble" x="276.4221363894199" y="321.9324320889093" width="44" height="20" rx="8"/>
+<text class="comboLabel" x="298.4221363894199" y="332.9324320889093">12 J</text>
+<line class="comboLine" x1="87.0" y1="157.0" x2="171.0" y2="139.0"/>
+<circle class="comboDot" cx="87.0" cy="157.0" r="5"/>
+<circle class="comboDot" cx="171.0" cy="139.0" r="5"/>
+<rect class="comboBubble" x="101.76177278172817" y="113.55493964806476" width="44" height="20" rx="8"/>
+<text class="comboLabel" x="123.76177278172817" y="124.55493964806476">13 Q</text>
+<line class="comboLine" x1="87.0" y1="293.0" x2="87.0" y2="361.0"/>
+<circle class="comboDot" cx="87.0" cy="293.0" r="5"/>
+<circle class="comboDot" cx="87.0" cy="361.0" r="5"/>
+<rect class="comboBubble" x="30.0" y="317.0" width="44" height="20" rx="8"/>
+<text class="comboLabel" x="52.0" y="328.0">14 X</text>
+<line class="comboLine" x1="87.0" y1="361.0" x2="423.0" y2="325.0"/>
+<circle class="comboDot" cx="87.0" cy="361.0" r="5"/>
+<circle class="comboDot" cx="423.0" cy="325.0" r="5"/>
+<rect class="comboBubble" x="231.40200314548602" y="318.0853626912029" width="44" height="20" rx="8"/>
+<text class="comboLabel" x="253.40200314548602" y="329.0853626912029">15 Z</text>
+<line class="comboLine" x1="87.0" y1="225.0" x2="87.0" y2="361.0"/>
+<circle class="comboDot" cx="87.0" cy="225.0" r="5"/>
+<circle class="comboDot" cx="87.0" cy="361.0" r="5"/>
+<rect class="comboBubble" x="40.0" y="283.0" width="44" height="20" rx="8"/>
+<text class="comboLabel" x="62.0" y="294.0">16 V</text>
+<line class="comboLine" x1="339.0" y1="109.0" x2="255.0" y2="117.0"/>
+<circle class="comboDot" cx="339.0" cy="109.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="117.0" r="5"/>
+<rect class="comboBubble" x="276.81831824197985" y="137.8423415407883" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="300.31831824197985" y="148.8423415407883">17 ()</text>
+<line class="comboLine" x1="171.0" y1="139.0" x2="255.0" y2="117.0"/>
+<circle class="comboDot" cx="171.0" cy="139.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="117.0" r="5"/>
+<rect class="comboBubble" x="193.30039087756526" y="132.51058335070368" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="216.80039087756526" y="143.51058335070368">18 []</text>
+<line class="comboLine" x1="255.0" y1="117.0" x2="339.0" y2="109.0"/>
+<circle class="comboDot" cx="255.0" cy="117.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="109.0" r="5"/>
+<rect class="comboBubble" x="271.1297726843001" y="78.11261318515119" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="294.6297726843001" y="89.11261318515119">19 {}</text>
+<line class="comboLine" x1="255.0" y1="185.0" x2="255.0" y2="253.0"/>
+<circle class="comboDot" cx="255.0" cy="185.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="253.0" r="5"/>
+<rect class="comboBubble" x="196.5" y="209.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="220.0" y="220.0">20 &lt;&gt;</text>
+<line class="comboLine" x1="507.0" y1="207.0" x2="507.0" y2="343.0"/>
+<circle class="comboDot" cx="507.0" cy="207.0" r="5"/>
+<circle class="comboDot" cx="507.0" cy="343.0" r="5"/>
+<rect class="comboBubble" x="498.5" y="265.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="522.0" y="276.0">21 -&gt;</text>
+<line class="comboLine" x1="255.0" y1="253.0" x2="255.0" y2="117.0"/>
+<circle class="comboDot" cx="255.0" cy="253.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="117.0" r="5"/>
+<rect class="comboBubble" x="256.5" y="175.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="280.0" y="186.0">22 ::</text>
+<line class="comboLine" x1="339.0" y1="245.0" x2="339.0" y2="177.0"/>
+<circle class="comboDot" cx="339.0" cy="245.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="177.0" r="5"/>
+<rect class="comboBubble" x="280.5" y="201.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="304.0" y="212.0">23 !=</text>
+<line class="comboLine" x1="423.0" y1="257.0" x2="423.0" y2="189.0"/>
+<circle class="comboDot" cx="423.0" cy="257.0" r="5"/>
+<circle class="comboDot" cx="423.0" cy="189.0" r="5"/>
+<rect class="comboBubble" x="414.5" y="213.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="438.0" y="224.0">24 ==</text>
+<line class="comboLine" x1="507.0" y1="275.0" x2="507.0" y2="139.0"/>
+<circle class="comboDot" cx="507.0" cy="275.0" r="5"/>
+<circle class="comboDot" cx="507.0" cy="139.0" r="5"/>
+<rect class="comboBubble" x="458.5" y="197.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="482.0" y="208.0">25 &gt;=</text>
+<line class="comboLine" x1="255.0" y1="253.0" x2="255.0" y2="185.0"/>
+<circle class="comboDot" cx="255.0" cy="253.0" r="5"/>
+<circle class="comboDot" cx="255.0" cy="185.0" r="5"/>
+<rect class="comboBubble" x="266.5" y="209.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="290.0" y="220.0">26 &lt;=</text>
+<line class="comboLine" x1="171.0" y1="275.0" x2="171.0" y2="207.0"/>
+<circle class="comboDot" cx="171.0" cy="275.0" r="5"/>
+<circle class="comboDot" cx="171.0" cy="207.0" r="5"/>
+<rect class="comboBubble" x="132.5" y="231.0" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="156.0" y="242.0">27 &amp;&amp;</text>
+<line class="comboLine" x1="171.0" y1="207.0" x2="339.0" y2="177.0"/>
+<circle class="comboDot" cx="171.0" cy="207.0" r="5"/>
+<circle class="comboDot" cx="339.0" cy="177.0" r="5"/>
+<rect class="comboBubble" x="235.8947659620914" y="206.61068938771206" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="259.3947659620914" y="217.61068938771206">28 ||</text>
+<line class="comboLine" x1="339.0" y1="109.0" x2="423.0" y2="121.0"/>
+<circle class="comboDot" cx="339.0" cy="109.0" r="5"/>
+<circle class="comboDot" cx="423.0" cy="121.0" r="5"/>
+<rect class="comboBubble" x="362.4497474683058" y="70.35176772185918" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="385.9497474683058" y="81.35176772185918">29 /*</text>
+<line class="comboLine" x1="423.0" y1="121.0" x2="507.0" y2="139.0"/>
+<circle class="comboDot" cx="423.0" cy="121.0" r="5"/>
+<circle class="comboDot" cx="507.0" cy="139.0" r="5"/>
+<rect class="comboBubble" x="438.3570636690369" y="134.66703621116113" width="47" height="20" rx="8"/>
+<text class="comboLabel" x="461.8570636690369" y="145.66703621116113">30 */</text>
+<line class="comboLine" x1="87.0" y1="361.0" x2="507.0" y2="343.0"/>
+<circle class="comboDot" cx="87.0" cy="361.0" r="5"/>
+<circle class="comboDot" cx="507.0" cy="343.0" r="5"/>
+<rect class="comboBubble" x="251.42955404019534" y="317.0229276045583" width="89" height="20" rx="8"/>
+<text class="comboLabel" x="295.92955404019534" y="328.0229276045583">31 #include</text>
+<rect class="panel" x="660" y="98" width="470" height="585" rx="18"/>
+<text class="legendTitle" x="682" y="130">Combo index → trigger → output</text>
+<text class="note" x="682" y="152">Combo triggers follow _BASE keycodes, per COMBO_ONLY_FROM_LAYER 0.</text>
+<text class="legend" x="684" y="180">00  R+I   → TAB</text>
+<text class="legend" x="684" y="209">01  S+R   → ESC</text>
+<text class="legend" x="684" y="238">02  H+E   → ENTER</text>
+<text class="legend" x="684" y="267">03  E+T   → DEL</text>
+<text class="legend" x="684" y="296">04  &#x27;+N   → CAPS</text>
+<text class="legend" x="684" y="325">05  F+P   → UNDO</text>
+<text class="legend" x="684" y="354">06  P+B   → COPY</text>
+<text class="legend" x="684" y="383">07  B+Y   → PASTE</text>
+<text class="legend" x="684" y="412">08  G+B   → CUT</text>
+<text class="legend" x="684" y="441">09  .+F   → SELECT ALL</text>
+<text class="legend" x="684" y="470">10  N+E   → BSPC</text>
+<text class="legend" x="684" y="499">11  F+G   → K</text>
+<text class="legend" x="684" y="528">12  G+P   → J</text>
+<text class="legend" x="684" y="557">13  ;+W   → Q</text>
+<text class="legend" x="684" y="586">14  &#x27;+.   → X</text>
+<text class="legend" x="684" y="615">15  .+B   → Z</text>
+<text class="legend" x="909" y="180">16  ,+.   → V</text>
+<text class="legend" x="909" y="209">17  D+L   → ()</text>
+<text class="legend" x="909" y="238">18  W+L   → []</text>
+<text class="legend" x="909" y="267">19  L+D   → {}</text>
+<text class="legend" x="909" y="296">20  R+H   → &lt;&gt;</text>
+<text class="legend" x="909" y="325">21  M+Y   → -&gt;</text>
+<text class="legend" x="909" y="354">22  H+L   → ::</text>
+<text class="legend" x="909" y="383">23  E+I   → !=</text>
+<text class="legend" x="909" y="412">24  T+O   → ==</text>
+<text class="legend" x="909" y="441">25  A+U   → &gt;=</text>
+<text class="legend" x="909" y="470">26  H+R   → &lt;=</text>
+<text class="legend" x="909" y="499">27  N+S   → &amp;&amp;</text>
+<text class="legend" x="909" y="528">28  S+I   → ||</text>
+<text class="legend" x="909" y="557">29  D+C   → /*</text>
+<text class="legend" x="909" y="586">30  C+U   → */</text>
+<text class="legend" x="909" y="615">31  .+Y   → #include</text>
+<text class="note" x="50" y="594">_NUM layer: F1–F12, grave/tilde, modifiers, 7–0, minus/equal, and thumb passthroughs/MO(_NAV).</text>
+<text class="note" x="50" y="616">Generated from the uploaded Sofle Choc Maltron-B Vial-QMK keymap.</text>
+</svg>
