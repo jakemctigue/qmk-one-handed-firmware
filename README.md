@@ -186,7 +186,7 @@ Open the file directly in any modern browser — no build step or server require
 Place the `keymap/` contents in your QMK keymap directory:
 
 ```
-qmk_firmware/keyboards/sofle/keymaps/one-handed/
+qmk_firmware/keyboards/sofle_choc/keymaps/one-handed/
 ├── keymap.c
 ├── config.h
 └── rules.mk
@@ -195,11 +195,13 @@ qmk_firmware/keyboards/sofle/keymaps/one-handed/
 Compile and flash:
 
 ```bash
-qmk compile -kb sofle -km one-handed
-qmk flash -kb sofle -km one-handed
+qmk compile -kb sofle_choc -km one-handed
+qmk flash -kb sofle_choc -km one-handed
 ```
 
-The `rules.mk` includes `CONVERT_TO = promicro_rp2040` for automatic controller conversion.
+The `rules.mk` includes `CONVERT_TO = promicro_rp2040` for automatic controller conversion. The build produces `sofle_choc_one-handed.uf2`.
+
+To flash by hand: double-tap the controller's reset button (or hold BOOT while plugging in) so it mounts as a USB drive named `RPI-RP2`, then copy the `.uf2` file onto it. The board reboots with the new firmware.
 
 ## Notes
 

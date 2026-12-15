@@ -160,7 +160,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TAB,  KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, KC_DEL,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
-    KC_BTN1, KC_MS_L, KC_MS_D, KC_MS_R, KC_BTN2, KC_BTN3,
+    MS_BTN1, MS_LEFT, MS_DOWN, MS_RGHT, MS_BTN2, MS_BTN3,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, MO(_CFG),KC_CAPS,
@@ -175,13 +175,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // Layer 4 — CFG (RGB / boot / custom keycodes)
 // ----------------------------------------------------------
 [_CFG] = LAYOUT(
-    QK_BOOT, EE_CLR,  RGB_TOG, RGB_MOD, RGB_HUI, RGB_HUD,
+    QK_BOOT, EE_CLR,  RM_TOGG, RM_NEXT, RM_HUEU, RM_HUED,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
-    KC_F1,   KC_F2,   KC_F3,   KC_F4,   RGB_VAI, RGB_VAD,
+    KC_F1,   KC_F2,   KC_F3,   KC_F4,   RM_VALU, RM_VALD,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
-    KC_F5,   KC_F6,   KC_F7,   KC_F8,   RGB_SAI, RGB_SAD,
+    KC_F5,   KC_F6,   KC_F7,   KC_F8,   RM_SATU, RM_SATD,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_F9,   KC_F10,  KC_F11,  KC_F12,  CK_GAMETOG, CK_CATTOG,
@@ -252,8 +252,8 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_BASE] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [_NUM]  = { ENCODER_CCW_CW(KC_PGUP, KC_PGDN) },
     [_SYM]  = { ENCODER_CCW_CW(KC_LEFT, KC_RGHT) },
-    [_NAV]  = { ENCODER_CCW_CW(KC_WH_D, KC_WH_U) },
-    [_CFG]  = { ENCODER_CCW_CW(RGB_VAD, RGB_VAI)  },
+    [_NAV]  = { ENCODER_CCW_CW(MS_WHLD, MS_WHLU) },
+    [_CFG]  = { ENCODER_CCW_CW(RM_VALD, RM_VALU)  },
     [_CAT]  = { ENCODER_CCW_CW(KC_NO,   KC_NO)    },
     [_GAME] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU)  },
 };
@@ -589,7 +589,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                     switch (layer) {
                         case _NUM:  tap_code(KC_ENT);  break;
                         case _SYM:  tap_code(KC_TAB);  break;
-                        case _NAV:  tap_code(KC_BTN3); break;
+                        case _NAV:  tap_code(MS_BTN3); break;
                         case _CFG:  rgb_matrix_toggle(); break;
                         default:    tap_code(KC_MUTE); break;
                     }

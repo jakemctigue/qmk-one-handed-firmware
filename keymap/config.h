@@ -18,8 +18,6 @@
 #define SPLIT_MODS_ENABLE
 
 // ─── RGB matrix ───────────────────────────────────────────────
-#define RGB_MATRIX_LED_COUNT     58
-#define RGB_MATRIX_SPLIT         {29, 29}
 
 // LED never shuts off except after 2 hours of total key inactivity
 // 2 hours × 3600 s × 1000 ms = 7,200,000 ms
