@@ -7,7 +7,7 @@ Custom QMK firmware for the **Sofle Choc** split keyboard, configured for **left
 This firmware turns a single Sofle Choc half into a fully functional keyboard through:
 
 - **7 layers** — BASE, NUM, SYM, NAV, CFG, CAT, GAME
-- **32 combos** — two-key chords producing punctuation, symbols, operators, and editing commands
+- **32 combos** — single-row chords (2–4 keys, columns 1–4, never on the top row) producing punctuation, symbols, operators, and editing commands
 - **Tap dance** — 12 entries on the GAME layer (single tap = key, double tap = F-key)
 - **SOCD** — last-input-priority for gaming (W/S, A/D, Q/E pairs)
 - **Cat-lock** — hold Ctrl+Alt+Shift for 500ms to lock all keys (pet-proof)
@@ -53,7 +53,7 @@ The default typing layer with all 26 letters on physical keys, arranged by Engli
 
 #### BASE Layer — Combo Overlay
 
-All 32 two-key combos visualized with connection lines and output labels.
+All 32 single-row chords, grouped by row.
 
 ![BASE Combos](docs/layers/base_combos.svg)
 
@@ -67,7 +67,7 @@ Numbers, F-keys, and accented characters. Activated by holding T4 (thumb key 4).
 
 #### NUM Layer — Combo Overlay
 
-Shows the base-layer combo positions overlaid on the NUM layout for reference.
+Shows where the base-layer chords sit on the NUM layout, grouped by row.
 
 ![NUM Combos](docs/layers/num_combos.svg)
 
@@ -149,15 +149,18 @@ RGB: Gradient purple base with burnt-yellow WASD, burnt-orange ring, ice-white n
 
 ## Combos
 
-32 two-key combos fire exclusively from the BASE layer (`COMBO_ONLY_FROM_LAYER = 0`). Categories:
+32 combos fire exclusively from the BASE layer (`COMBO_ONLY_FROM_LAYER = 0`).
 
-| Category | Color | Count | Examples |
-|----------|-------|-------|---------|
-| Punctuation | Green | 10 | S+T→`.`, T+H→`,`, H+E→`'`, N+R→`!`, R+D→`?` |
-| Editing | Cyan | 5 | N+D→Tab, N+U→Esc, S+E→Del, P+R→Caps, D+L→SelAll |
-| Clipboard | Red | 4 | F+Y→Undo, Y+G→Copy, M+Y→Paste, F+G→Cut |
-| Brackets | Orange | 4 | V+K→`()`, K+J→`[]`, R+U→`{}`, B+K→`<>` |
-| Operators | Pink | 9 | S+F→`->`, T+Y→`::`, H+G→`!=`, T+M→`==`, T+G→`&&` |
+**Layout rule:** every chord uses keys from a single row, in columns 1–4 only (never column 0 or 5). Each row's four chord keys allow 11 chords (6 pairs, 4 triples, 1 four-key), so the home row and row 3 are filled first, row 1 takes the rest, and the hard-to-reach top row (row 0) has none. QMK fires the longest chord whose keys all land within `COMBO_TERM`, so pairs and triples on the same keys don't clash.
+
+| Row (keys) | Chords |
+|------------|--------|
+| Row 2 — home (T H E I) | E+I→`.` · T+H→`,` · H+E→`'` · H+I→`;` · T+E→`:` · T+I→`?` · T+H+E→`"` · H+E+I→`!` · T+H+I→Tab · T+E+I→Esc · T+H+E+I→Del |
+| Row 3 (F Y G C) | F+Y→Undo · Y+G→Copy · Y+C→Paste · F+G→Cut · F+Y+G→Select all · F+C→`->` · G+C→`::` · Y+G+C→`!=` · F+Y+C→`==` · F+G+C→`&&` · F+Y+G+C→`\|\|` |
+| Row 1 (R D U L) | R+D→`()` · D+U→`[]` · R+U→`{}` · U+L→`<>` · R+L→`/` · D+L→`\` · R+D+U→`<=` · D+U+L→`>=` · R+D+L→Caps · R+U+L→`#include ` |
+| Row 0 | none |
+
+Bracket chords type the pair and leave the cursor between them. F, Y and G are home-row mods, so their chords use the full mod-tap keycodes.
 
 A 50ms magenta LED pulse fires on every combo trigger for visual feedback.
 

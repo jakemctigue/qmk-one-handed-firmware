@@ -1,115 +1,133 @@
-<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg">
-<rect width="720" height="520" fill="#0d1117"/>
-<text x="260" y="22" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5" letter-spacing="2">BASE LAYER &#x2014; COMBO OVERLAY</text>
-<text x="260" y="38" text-anchor="middle" font-family="monospace" font-size="8" fill="#334455">32 combos &#xB7; COMBO_TERM=35ms &#xB7; COMBO_ONLY_FROM_LAYER=0</text>
-<!-- Key grid - same layout as base_layer but compact -->
-<!-- R0 -->
-<rect x="40" y="55" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="62" y="80" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">P</text>
-<rect x="90" y="49" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="112" y="74" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">B</text>
-<rect x="140" y="43" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="162" y="68" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">V</text>
-<rect x="190" y="38" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="212" y="63" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">K</text>
-<rect x="240" y="43" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="262" y="68" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">J</text>
-<rect x="290" y="48" width="44" height="44" rx="6" fill="#0d1a1e" stroke="#546e7a" stroke-width="0.8"/><text x="312" y="73" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#78909c">X</text>
-<!-- R1 -->
-<rect x="40" y="108" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="62" y="133" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">N</text>
-<rect x="90" y="102" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="112" y="127" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">R</text>
-<rect x="140" y="96" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="162" y="121" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">D</text>
-<rect x="190" y="91" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="212" y="116" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">U</text>
-<rect x="240" y="96" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="262" y="121" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">L</text>
-<rect x="290" y="101" width="44" height="44" rx="6" fill="#0d1a2e" stroke="#42a5f5" stroke-width="0.8"/><text x="312" y="126" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#42a5f5">A</text>
-<!-- R2 HOME -->
-<rect x="40" y="161" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="62" y="186" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">S</text>
-<rect x="90" y="155" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="112" y="180" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">T</text>
-<rect x="140" y="149" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="162" y="174" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">H</text>
-<rect x="190" y="144" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#4caf50" stroke-width="2"/><text x="212" y="169" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#4caf50">E</text>
-<rect x="240" y="149" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="262" y="174" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">I</text>
-<rect x="290" y="154" width="44" height="44" rx="6" fill="#0d2e1a" stroke="#66bb6a" stroke-width="1.5"/><text x="312" y="179" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">O</text>
-<!-- R3 -->
-<rect x="40" y="214" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="62" y="239" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">M</text>
-<rect x="90" y="208" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="112" y="233" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">F</text>
-<rect x="140" y="202" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="162" y="227" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">Y</text>
-<rect x="190" y="197" width="44" height="44" rx="6" fill="#1a1020" stroke="#ce93d8" stroke-width="0.8"/><text x="212" y="222" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">G</text>
-<rect x="240" y="202" width="44" height="44" rx="6" fill="#1a1020" stroke="#ab47bc" stroke-width="0.8"/><text x="262" y="227" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">C</text>
-<rect x="290" y="207" width="44" height="44" rx="6" fill="#1a1020" stroke="#ab47bc" stroke-width="0.8"/><text x="312" y="232" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#ce93d8">W</text>
-
-<!-- COMBO LINES - Punctuation (green) -->
-<line x1="62" y1="199" x2="112" y2="193" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="87" y="190" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">.</text>
-<line x1="112" y1="193" x2="162" y2="187" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="137" y="184" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">,</text>
-<line x1="162" y1="187" x2="212" y2="182" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="187" y="179" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">&#x27;</text>
-<line x1="62" y1="199" x2="162" y2="187" stroke="#66bb6a" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="112" y="206" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">;</text>
-<line x1="112" y1="193" x2="212" y2="182" stroke="#66bb6a" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="162" y="200" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">:</text>
-<line x1="62" y1="146" x2="112" y2="140" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="87" y="137" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">!</text>
-<line x1="112" y1="140" x2="162" y2="134" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="137" y="131" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">?</text>
-<line x1="162" y1="134" x2="212" y2="129" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="187" y="126" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a" font-weight="bold">&#x22;</text>
-<line x1="62" y1="93" x2="112" y2="87" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="87" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">/</text>
-<line x1="112" y1="87" x2="162" y2="81" stroke="#66bb6a" stroke-width="2" opacity="0.6"/><text x="137" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#66bb6a">\</text>
-
-<!-- COMBO LINES - Editing (cyan) -->
-<line x1="62" y1="140" x2="162" y2="128" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="112" y="148" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Tab</text>
-<line x1="62" y1="140" x2="212" y2="123" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="137" y="118" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Esc</text>
-<line x1="62" y1="193" x2="212" y2="176" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="137" y="198" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Del</text>
-<line x1="62" y1="87" x2="112" y2="134" stroke="#26c6da" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="75" y="113" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">Caps</text>
-<line x1="162" y1="128" x2="262" y2="115" stroke="#26c6da" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="212" y="108" text-anchor="middle" font-family="monospace" font-size="6" fill="#26c6da">SelAll</text>
-
-<!-- COMBO LINES - Clipboard (red/yellow) -->
-<line x1="112" y1="240" x2="162" y2="234" stroke="#ef5350" stroke-width="2" opacity="0.6"/><text x="137" y="248" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Undo</text>
-<line x1="162" y1="234" x2="212" y2="229" stroke="#ef5350" stroke-width="2" opacity="0.6"/><text x="187" y="242" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Copy</text>
-<line x1="62" y1="246" x2="162" y2="234" stroke="#ef5350" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="112" y="254" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Paste</text>
-<line x1="112" y1="240" x2="212" y2="229" stroke="#ef5350" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="162" y="250" text-anchor="middle" font-family="monospace" font-size="6" fill="#ef5350">Cut</text>
-
-<!-- COMBO LINES - Brackets (orange) -->
-<line x1="162" y1="75" x2="212" y2="70" stroke="#ffb74d" stroke-width="2" opacity="0.6"/><text x="187" y="67" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">()</text>
-<line x1="212" y1="70" x2="262" y2="75" stroke="#ffb74d" stroke-width="2" opacity="0.6"/><text x="237" y="67" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">[]</text>
-<line x1="112" y1="134" x2="212" y2="123" stroke="#ffb74d" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="162" y="114" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">{}</text>
-<line x1="112" y1="81" x2="212" y2="70" stroke="#ffb74d" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/><text x="162" y="64" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffb74d">&lt;&gt;</text>
-
-<!-- COMBO LINES - Operators (pink/purple) -->
-<line x1="62" y1="199" x2="112" y2="240" stroke="#ce93d8" stroke-width="1.5" opacity="0.5"/><text x="74" y="224" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">-&gt;</text>
-<line x1="112" y1="193" x2="162" y2="234" stroke="#ce93d8" stroke-width="1.5" opacity="0.5"/><text x="124" y="218" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">::</text>
-<line x1="162" y1="187" x2="212" y2="229" stroke="#ce93d8" stroke-width="1.5" opacity="0.5"/><text x="174" y="212" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">!=</text>
-<line x1="112" y1="193" x2="62" y2="246" stroke="#ce93d8" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="75" y="220" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">==</text>
-<line x1="162" y1="81" x2="212" y2="123" stroke="#ce93d8" stroke-width="1.5" opacity="0.4" stroke-dasharray="3,2"/><text x="200" y="100" text-anchor="middle" font-family="monospace" font-size="5" fill="#ce93d8">#include</text>
-<line x1="62" y1="199" x2="162" y2="234" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="100" y="224" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">&gt;=</text>
-<line x1="162" y1="187" x2="112" y2="240" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="149" y="218" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">&lt;=</text>
-<line x1="112" y1="193" x2="212" y2="229" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="175" y="220" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">&amp;&amp;</text>
-<line x1="62" y1="246" x2="212" y2="229" stroke="#ce93d8" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/><text x="137" y="252" text-anchor="middle" font-family="monospace" font-size="6" fill="#ce93d8">||</text>
-
-<!-- Legend panel -->
-<rect x="370" y="50" width="330" height="445" rx="8" fill="#0d1020" stroke="#1a2a4a" stroke-width="1"/>
-<text x="535" y="72" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#42a5f5" letter-spacing="1">COMBO REFERENCE</text>
-
-<text x="385" y="95" font-family="monospace" font-size="9" font-weight="bold" fill="#66bb6a">&#x25CF; PUNCTUATION (10)</text>
-<text x="395" y="110" font-family="monospace" font-size="7.5" fill="#556688">S + T  &#x2192;  .   (period)</text>
-<text x="395" y="122" font-family="monospace" font-size="7.5" fill="#556688">T + H  &#x2192;  ,   (comma)</text>
-<text x="395" y="134" font-family="monospace" font-size="7.5" fill="#556688">H + E  &#x2192;  &#x27;   (apostrophe)</text>
-<text x="395" y="146" font-family="monospace" font-size="7.5" fill="#556688">S + H  &#x2192;  ;   (semicolon)</text>
-<text x="395" y="158" font-family="monospace" font-size="7.5" fill="#556688">T + E  &#x2192;  :   (colon)</text>
-<text x="395" y="170" font-family="monospace" font-size="7.5" fill="#556688">N + R  &#x2192;  !   (exclaim)</text>
-<text x="395" y="182" font-family="monospace" font-size="7.5" fill="#556688">R + D  &#x2192;  ?   (question)</text>
-<text x="395" y="194" font-family="monospace" font-size="7.5" fill="#556688">D + U  &#x2192;  &#x22;   (double quote)</text>
-<text x="395" y="206" font-family="monospace" font-size="7.5" fill="#556688">P + B  &#x2192;  /   (slash)</text>
-<text x="395" y="218" font-family="monospace" font-size="7.5" fill="#556688">B + V  &#x2192;  \   (backslash)</text>
-
-<text x="385" y="240" font-family="monospace" font-size="9" font-weight="bold" fill="#26c6da">&#x25CF; EDITING (5)</text>
-<text x="395" y="255" font-family="monospace" font-size="7.5" fill="#556688">N + D  &#x2192;  Tab</text>
-<text x="395" y="267" font-family="monospace" font-size="7.5" fill="#556688">N + U  &#x2192;  Escape</text>
-<text x="395" y="279" font-family="monospace" font-size="7.5" fill="#556688">S + E  &#x2192;  Delete</text>
-<text x="395" y="291" font-family="monospace" font-size="7.5" fill="#556688">P + R  &#x2192;  Caps Lock</text>
-<text x="395" y="303" font-family="monospace" font-size="7.5" fill="#556688">D + L  &#x2192;  Select All</text>
-
-<text x="385" y="325" font-family="monospace" font-size="9" font-weight="bold" fill="#ef5350">&#x25CF; CLIPBOARD (4)</text>
-<text x="395" y="340" font-family="monospace" font-size="7.5" fill="#556688">F + Y  &#x2192;  Undo (Ctrl+Z)</text>
-<text x="395" y="352" font-family="monospace" font-size="7.5" fill="#556688">Y + G  &#x2192;  Copy (Ctrl+C)</text>
-<text x="395" y="364" font-family="monospace" font-size="7.5" fill="#556688">M + Y  &#x2192;  Paste (Ctrl+V)</text>
-<text x="395" y="376" font-family="monospace" font-size="7.5" fill="#556688">F + G  &#x2192;  Cut (Ctrl+X)</text>
-
-<text x="385" y="398" font-family="monospace" font-size="9" font-weight="bold" fill="#ffb74d">&#x25CF; BRACKETS (4)</text>
-<text x="395" y="413" font-family="monospace" font-size="7.5" fill="#556688">V + K  &#x2192;  ( )  parentheses</text>
-<text x="395" y="425" font-family="monospace" font-size="7.5" fill="#556688">K + J  &#x2192;  [ ]  square</text>
-<text x="395" y="437" font-family="monospace" font-size="7.5" fill="#556688">R + U  &#x2192;  { }  curly</text>
-<text x="395" y="449" font-family="monospace" font-size="7.5" fill="#556688">B + K  &#x2192;  &lt; &gt;  angle</text>
-
-<text x="385" y="468" font-family="monospace" font-size="9" font-weight="bold" fill="#ce93d8">&#x25CF; OPERATORS (9)</text>
-<text x="395" y="480" font-family="monospace" font-size="6.5" fill="#556688">S+F=-&gt;  T+Y=::  H+G=!=  T+M===  V+U=#include</text>
-<text x="395" y="491" font-family="monospace" font-size="6.5" fill="#556688">S+Y=&gt;=  H+F=&lt;=  T+G=&amp;&amp;  M+G=||</text>
+<svg width="900" height="470" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="470" fill="#0d1117"/>
+<text x="450" y="26" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#42a5f5" letter-spacing="2">BASE LAYER — COMBO MAP (SINGLE-ROW CHORDS)</text>
+<text x="450" y="44" text-anchor="middle" font-family="monospace" font-size="10" fill="#8899aa">32 combos · every chord is one row · columns 1-4 only · none on row 0 · COMBO_TERM=35ms</text>
+<rect x="40" y="70" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="63.0" y="98.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">P</text>
+<rect x="92" y="70" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="115.0" y="98.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">B</text>
+<rect x="144" y="70" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="167.0" y="98.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">V</text>
+<rect x="196" y="70" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="219.0" y="98.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">K</text>
+<rect x="248" y="70" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="271.0" y="98.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">J</text>
+<rect x="300" y="70" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="323.0" y="98.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">X</text>
+<text x="32" y="97.0" text-anchor="end" font-family="monospace" font-size="10" fill="#607d8b">R0</text>
+<rect x="40" y="122" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="63.0" y="150.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">N</text>
+<rect x="92" y="122" width="46" height="46" rx="6" fill="#111a22" stroke="#ffb74d" stroke-width="1.6"/>
+<text x="115.0" y="150.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ffb74d">R</text>
+<rect x="144" y="122" width="46" height="46" rx="6" fill="#111a22" stroke="#ffb74d" stroke-width="1.6"/>
+<text x="167.0" y="150.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ffb74d">D</text>
+<rect x="196" y="122" width="46" height="46" rx="6" fill="#111a22" stroke="#ffb74d" stroke-width="1.6"/>
+<text x="219.0" y="150.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ffb74d">U</text>
+<rect x="248" y="122" width="46" height="46" rx="6" fill="#111a22" stroke="#ffb74d" stroke-width="1.6"/>
+<text x="271.0" y="150.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ffb74d">L</text>
+<rect x="300" y="122" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="323.0" y="150.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">A</text>
+<text x="32" y="149.0" text-anchor="end" font-family="monospace" font-size="10" fill="#607d8b">R1</text>
+<rect x="40" y="174" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="63.0" y="202.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">S</text>
+<rect x="92" y="174" width="46" height="46" rx="6" fill="#111a22" stroke="#66bb6a" stroke-width="1.6"/>
+<text x="115.0" y="202.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">T</text>
+<rect x="144" y="174" width="46" height="46" rx="6" fill="#111a22" stroke="#66bb6a" stroke-width="1.6"/>
+<text x="167.0" y="202.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">H</text>
+<rect x="196" y="174" width="46" height="46" rx="6" fill="#111a22" stroke="#66bb6a" stroke-width="1.6"/>
+<text x="219.0" y="202.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">E</text>
+<rect x="248" y="174" width="46" height="46" rx="6" fill="#111a22" stroke="#66bb6a" stroke-width="1.6"/>
+<text x="271.0" y="202.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#66bb6a">I</text>
+<rect x="300" y="174" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="323.0" y="202.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">O</text>
+<text x="32" y="201.0" text-anchor="end" font-family="monospace" font-size="10" fill="#607d8b">R2</text>
+<rect x="40" y="226" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="63.0" y="254.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">M</text>
+<rect x="92" y="226" width="46" height="46" rx="6" fill="#111a22" stroke="#ef5350" stroke-width="1.6"/>
+<text x="115.0" y="254.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ef5350">F</text>
+<rect x="144" y="226" width="46" height="46" rx="6" fill="#111a22" stroke="#ef5350" stroke-width="1.6"/>
+<text x="167.0" y="254.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ef5350">Y</text>
+<rect x="196" y="226" width="46" height="46" rx="6" fill="#111a22" stroke="#ef5350" stroke-width="1.6"/>
+<text x="219.0" y="254.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ef5350">G</text>
+<rect x="248" y="226" width="46" height="46" rx="6" fill="#111a22" stroke="#ef5350" stroke-width="1.6"/>
+<text x="271.0" y="254.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ef5350">C</text>
+<rect x="300" y="226" width="46" height="46" rx="6" fill="#111a22" stroke="#37474f" stroke-width="0.8"/>
+<text x="323.0" y="254.0" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#607d8b">W</text>
+<text x="32" y="253.0" text-anchor="end" font-family="monospace" font-size="10" fill="#607d8b">R3</text>
+<text x="63.0" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c0</text>
+<text x="115.0" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c1</text>
+<text x="167.0" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c2</text>
+<text x="219.0" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c3</text>
+<text x="271.0" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c4</text>
+<text x="323.0" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c5</text>
+<text x="40" y="292" font-family="monospace" font-size="10" fill="#8899aa">Coloured keys = chord keys.</text>
+<text x="40" y="306" font-family="monospace" font-size="10" fill="#8899aa">Row 0 and columns 0/5 have no chords.</text>
+<text x="40" y="320" font-family="monospace" font-size="10" fill="#8899aa">F Y G are home-row mods (ALT CTL SFT).</text>
+<text x="380" y="78" font-family="monospace" font-size="12" font-weight="bold" fill="#66bb6a">ROW 2 (HOME) — punctuation and editing</text>
+<text x="380" y="100" font-family="monospace" font-size="11" fill="#d9deea">E+I     </text>
+<text x="470" y="100" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ .</text>
+<text x="630" y="100" font-family="monospace" font-size="11" fill="#d9deea">T+H     </text>
+<text x="720" y="100" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ ,</text>
+<text x="380" y="117" font-family="monospace" font-size="11" fill="#d9deea">H+E     </text>
+<text x="470" y="117" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ '</text>
+<text x="630" y="117" font-family="monospace" font-size="11" fill="#d9deea">H+I     </text>
+<text x="720" y="117" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ ;</text>
+<text x="380" y="134" font-family="monospace" font-size="11" fill="#d9deea">T+E     </text>
+<text x="470" y="134" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ :</text>
+<text x="630" y="134" font-family="monospace" font-size="11" fill="#d9deea">T+I     </text>
+<text x="720" y="134" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ ?</text>
+<text x="380" y="151" font-family="monospace" font-size="11" fill="#d9deea">T+H+E   </text>
+<text x="470" y="151" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ "</text>
+<text x="630" y="151" font-family="monospace" font-size="11" fill="#d9deea">H+E+I   </text>
+<text x="720" y="151" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ !</text>
+<text x="380" y="168" font-family="monospace" font-size="11" fill="#d9deea">T+H+I   </text>
+<text x="470" y="168" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ Tab</text>
+<text x="630" y="168" font-family="monospace" font-size="11" fill="#d9deea">T+E+I   </text>
+<text x="720" y="168" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ Esc</text>
+<text x="380" y="185" font-family="monospace" font-size="11" fill="#d9deea">T+H+E+I </text>
+<text x="470" y="185" font-family="monospace" font-size="11" font-weight="bold" fill="#66bb6a">→ Del</text>
+<text x="380" y="218" font-family="monospace" font-size="12" font-weight="bold" fill="#ef5350">ROW 3 — clipboard and operators</text>
+<text x="380" y="240" font-family="monospace" font-size="11" fill="#d9deea">F+Y     </text>
+<text x="470" y="240" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ Undo</text>
+<text x="630" y="240" font-family="monospace" font-size="11" fill="#d9deea">Y+G     </text>
+<text x="720" y="240" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ Copy</text>
+<text x="380" y="257" font-family="monospace" font-size="11" fill="#d9deea">Y+C     </text>
+<text x="470" y="257" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ Paste</text>
+<text x="630" y="257" font-family="monospace" font-size="11" fill="#d9deea">F+G     </text>
+<text x="720" y="257" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ Cut</text>
+<text x="380" y="274" font-family="monospace" font-size="11" fill="#d9deea">F+Y+G   </text>
+<text x="470" y="274" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ Sel All</text>
+<text x="630" y="274" font-family="monospace" font-size="11" fill="#d9deea">F+C     </text>
+<text x="720" y="274" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ -&gt;</text>
+<text x="380" y="291" font-family="monospace" font-size="11" fill="#d9deea">G+C     </text>
+<text x="470" y="291" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ ::</text>
+<text x="630" y="291" font-family="monospace" font-size="11" fill="#d9deea">Y+G+C   </text>
+<text x="720" y="291" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ !=</text>
+<text x="380" y="308" font-family="monospace" font-size="11" fill="#d9deea">F+Y+C   </text>
+<text x="470" y="308" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ ==</text>
+<text x="630" y="308" font-family="monospace" font-size="11" fill="#d9deea">F+G+C   </text>
+<text x="720" y="308" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ &amp;&amp;</text>
+<text x="380" y="325" font-family="monospace" font-size="11" fill="#d9deea">F+Y+G+C </text>
+<text x="470" y="325" font-family="monospace" font-size="11" font-weight="bold" fill="#ef5350">→ ||</text>
+<text x="380" y="358" font-family="monospace" font-size="12" font-weight="bold" fill="#ffb74d">ROW 1 — brackets, slashes, comparisons, Caps</text>
+<text x="380" y="380" font-family="monospace" font-size="11" fill="#d9deea">R+D     </text>
+<text x="470" y="380" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ ( )</text>
+<text x="630" y="380" font-family="monospace" font-size="11" fill="#d9deea">D+U     </text>
+<text x="720" y="380" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ [ ]</text>
+<text x="380" y="397" font-family="monospace" font-size="11" fill="#d9deea">R+U     </text>
+<text x="470" y="397" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ { }</text>
+<text x="630" y="397" font-family="monospace" font-size="11" fill="#d9deea">U+L     </text>
+<text x="720" y="397" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ &lt; &gt;</text>
+<text x="380" y="414" font-family="monospace" font-size="11" fill="#d9deea">R+L     </text>
+<text x="470" y="414" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ /</text>
+<text x="630" y="414" font-family="monospace" font-size="11" fill="#d9deea">D+L     </text>
+<text x="720" y="414" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ \</text>
+<text x="380" y="431" font-family="monospace" font-size="11" fill="#d9deea">R+D+U   </text>
+<text x="470" y="431" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ &lt;=</text>
+<text x="630" y="431" font-family="monospace" font-size="11" fill="#d9deea">D+U+L   </text>
+<text x="720" y="431" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ &gt;=</text>
+<text x="380" y="448" font-family="monospace" font-size="11" fill="#d9deea">R+D+L   </text>
+<text x="470" y="448" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ Caps</text>
+<text x="630" y="448" font-family="monospace" font-size="11" fill="#d9deea">R+U+L   </text>
+<text x="720" y="448" font-family="monospace" font-size="11" font-weight="bold" fill="#ffb74d">→ #include</text>
 </svg>

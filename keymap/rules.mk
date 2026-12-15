@@ -11,7 +11,7 @@ SPLIT_KEYBOARD      = yes
 RGB_MATRIX_ENABLE   = yes
 RGB_MATRIX_DRIVER   = ws2812
 
-# Combos for the 37 chord definitions
+# Combos for the 32 single-row chord definitions
 COMBO_ENABLE        = yes
 
 # OLED display (SSD1306, 128x32, rotated to 32x128)

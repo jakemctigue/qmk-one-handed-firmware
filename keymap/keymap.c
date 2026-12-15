@@ -1,6 +1,6 @@
 // Copyright 2025 — Sofle Choc Maltron-B Vial-QMK
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Left-half standalone, Pro Micro RP2040, 7 layers, 32 combos,
+// Left-half standalone, Pro Micro RP2040, 7 layers, 32 single-row combos,
 // SOCD on GAME layer, cat-lock, Q+W+E game entry, 50ms pulse.
 
 #include QMK_KEYBOARD_H
@@ -72,7 +72,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // Row 2: S  T  H  E  I  O  (HOME)  THE = inward roll ring→mid→idx
 // Row 3: M  F  Y  G  C  W          (home-row mods: GUI ALT CTL SFT)
 // Thumb: Z  ENT  LT(NUM,SPC)  LT(SYM,BSPC)  Q
-// Punctuation and operators on combos (see combo section)
+// Punctuation and operators on combos (see combo section):
+// every chord is one row, columns 1-4, rows 1-3, none on row 0
 // ----------------------------------------------------------
 [_BASE] = LAYOUT(
     KC_P,    KC_B,    KC_V,    KC_K,    KC_J,    KC_X,
@@ -285,54 +286,60 @@ static const uint8_t led_lut[5][6] = {
 //  Combo key arrays (PROGMEM)
 //  All punctuation, editing, clipboard, brackets, and operators
 //  are combos — every physical key is a letter.
-//  Key positions on new layout:
-//    R0: P(0,0) B(0,1) V(0,2) K(0,3) J(0,4) X(0,5)
-//    R1: N(1,0) R(1,1) D(1,2) U(1,3) L(1,4) A(1,5)
-//    R2: S(2,0) T(2,1) H(2,2) E(2,3) I(2,4) O(2,5)  HOME
-//    R3: M(3,0) F(3,1) Y(3,2) G(3,3) C(3,4) W(3,5)
+//
+//  RULES
+//   * Every chord uses keys from ONE row (no cross-row chords).
+//   * Chords use columns 1-4 only (never column 0 or 5).
+//   * Each row has 4 usable keys = 6 pairs + 4 triples + 1 quad
+//     = 11 chords. Rows 2 (home) and 3 are filled first; row 1
+//     holds the 10 that do not fit. Row 0 (top) has NO chords.
+//   * Overlapping chords are fine: QMK fires the longest chord
+//     whose keys all land within COMBO_TERM.
+//
+//  Chord keys (row, col):
+//    R1:  R(1,1) D(1,2) U(1,3) L(1,4)
+//    R2:  T(2,1) H(2,2) E(2,3) I(2,4)   HOME
+//    R3:  F(3,1) Y(3,2) G(3,3) C(3,4)   F Y G are home-row mods
+//
+//  Row 3 F Y G are mod-taps, so their chords must use the full
+//  mod-tap keycode (QMK matches combo keys on the exact keycode).
 // ============================================================
+#define CK_F LALT_T(KC_F)
+#define CK_Y LCTL_T(KC_Y)
+#define CK_G LSFT_T(KC_G)
 
-// PUNCTUATION (10) — home row and row 1 combos
-const uint16_t PROGMEM cmb00[] = { KC_S,    KC_T,    COMBO_END };  // .   pinky+ring
-const uint16_t PROGMEM cmb01[] = { KC_T,    KC_H,    COMBO_END };  // ,   ring+mid
-const uint16_t PROGMEM cmb02[] = { KC_H,    KC_E,    COMBO_END };  // '   mid+idx
-const uint16_t PROGMEM cmb03[] = { KC_S,    KC_H,    COMBO_END };  // ;   pinky+mid
-const uint16_t PROGMEM cmb04[] = { KC_T,    KC_E,    COMBO_END };  // :   ring+idx
-const uint16_t PROGMEM cmb05[] = { KC_N,    KC_R,    COMBO_END };  // !   row1 pinky+ring
-const uint16_t PROGMEM cmb06[] = { KC_R,    KC_D,    COMBO_END };  // ?   row1 ring+mid
-const uint16_t PROGMEM cmb07[] = { KC_D,    KC_U,    COMBO_END };  // "   row1 mid+idx
-const uint16_t PROGMEM cmb08[] = { KC_P,    KC_B,    COMBO_END };  // /   row0 pinky+ring
-const uint16_t PROGMEM cmb09[] = { KC_B,    KC_V,    COMBO_END };  // backslash  row0 ring+mid
-
-// EDITING (5) — cross-row and skip combos
-const uint16_t PROGMEM cmb10[] = { KC_N,    KC_D,    COMBO_END };  // Tab   row1 pinky+mid
-const uint16_t PROGMEM cmb11[] = { KC_N,    KC_U,    COMBO_END };  // Esc   row1 pinky+idx
-const uint16_t PROGMEM cmb12[] = { KC_S,    KC_E,    COMBO_END };  // Del   home pinky+idx
-const uint16_t PROGMEM cmb13[] = { KC_P,    KC_R,    COMBO_END };  // Caps  cross r0c0+r1c1
-const uint16_t PROGMEM cmb14[] = { KC_D,    KC_L,    COMBO_END };  // SelA  row1 mid+idx(c4)
-
-// CLIPBOARD (4) — row 3 combos (mnemonic: bottom row = edit ops)
-const uint16_t PROGMEM cmb15[] = { KC_F,    KC_Y,    COMBO_END };  // Undo  row3 ring+mid
-const uint16_t PROGMEM cmb16[] = { KC_Y,    KC_G,    COMBO_END };  // Copy  row3 mid+idx
-const uint16_t PROGMEM cmb17[] = { KC_M,    KC_Y,    COMBO_END };  // Paste row3 pinky+mid
-const uint16_t PROGMEM cmb18[] = { KC_F,    KC_G,    COMBO_END };  // Cut   row3 ring+idx
-
-// BRACKETS (4) — row 0 combos (top row = structural)
-const uint16_t PROGMEM cmb19[] = { KC_V,    KC_K,    COMBO_END };  // ()   row0 mid+idx
-const uint16_t PROGMEM cmb20[] = { KC_K,    KC_J,    COMBO_END };  // []   row0 idx+idx(c4)
-const uint16_t PROGMEM cmb21[] = { KC_R,    KC_U,    COMBO_END };  // {}   row1 ring+idx
-const uint16_t PROGMEM cmb22[] = { KC_B,    KC_K,    COMBO_END };  // <>   row0 ring+idx
-
-// OPERATORS (9) — cross-row home+row3 combos (coding layer)
-const uint16_t PROGMEM cmb23[] = { KC_S,    KC_F,    COMBO_END };  // ->   r2c0+r3c1
-const uint16_t PROGMEM cmb24[] = { KC_T,    KC_Y,    COMBO_END };  // ::   r2c1+r3c2
-const uint16_t PROGMEM cmb25[] = { KC_H,    KC_G,    COMBO_END };  // !=   r2c2+r3c3
-const uint16_t PROGMEM cmb26[] = { KC_T,    KC_M,    COMBO_END };  // ==   r2c1+r3c0
-const uint16_t PROGMEM cmb27[] = { KC_S,    KC_Y,    COMBO_END };  // >=   r2c0+r3c2
-const uint16_t PROGMEM cmb28[] = { KC_H,    KC_F,    COMBO_END };  // <=   r2c2+r3c1
-const uint16_t PROGMEM cmb29[] = { KC_T,    KC_G,    COMBO_END };  // &&   r2c1+r3c3
-const uint16_t PROGMEM cmb30[] = { KC_M,    KC_G,    COMBO_END };  // ||   r3c0+r3c3
-const uint16_t PROGMEM cmb31[] = { KC_V,    KC_U,    COMBO_END };  // #include r0c2+r1c3
+const uint16_t PROGMEM cmb00[] = { KC_E , KC_I , COMBO_END };  // .        R2 E+I
+const uint16_t PROGMEM cmb01[] = { KC_T , KC_H , COMBO_END };  // ,        R2 T+H
+const uint16_t PROGMEM cmb02[] = { KC_H , KC_E , COMBO_END };  // '        R2 H+E
+const uint16_t PROGMEM cmb03[] = { KC_H , KC_I , COMBO_END };  // ;        R2 H+I
+const uint16_t PROGMEM cmb04[] = { KC_T , KC_E , COMBO_END };  // :        R2 T+E
+const uint16_t PROGMEM cmb05[] = { KC_H , KC_E , KC_I , COMBO_END };  // !        R2 H+E+I
+const uint16_t PROGMEM cmb06[] = { KC_T , KC_I , COMBO_END };  // ?        R2 T+I
+const uint16_t PROGMEM cmb07[] = { KC_T , KC_H , KC_E , COMBO_END };  // "        R2 T+H+E
+const uint16_t PROGMEM cmb08[] = { KC_R , KC_L , COMBO_END };  // /        R1 R+L
+const uint16_t PROGMEM cmb09[] = { KC_D , KC_L , COMBO_END };  // backslash R1 D+L
+const uint16_t PROGMEM cmb10[] = { KC_T , KC_H , KC_I , COMBO_END };  // Tab      R2 T+H+I
+const uint16_t PROGMEM cmb11[] = { KC_T , KC_E , KC_I , COMBO_END };  // Esc      R2 T+E+I
+const uint16_t PROGMEM cmb12[] = { KC_T , KC_H , KC_E , KC_I , COMBO_END };  // Del      R2 T+H+E+I
+const uint16_t PROGMEM cmb13[] = { KC_R , KC_D , KC_L , COMBO_END };  // Caps     R1 R+D+L
+const uint16_t PROGMEM cmb14[] = { CK_F , CK_Y , CK_G , COMBO_END };  // SelAll   R3 F+Y+G
+const uint16_t PROGMEM cmb15[] = { CK_F , CK_Y , COMBO_END };  // Undo     R3 F+Y
+const uint16_t PROGMEM cmb16[] = { CK_Y , CK_G , COMBO_END };  // Copy     R3 Y+G
+const uint16_t PROGMEM cmb17[] = { CK_Y , KC_C , COMBO_END };  // Paste    R3 Y+C
+const uint16_t PROGMEM cmb18[] = { CK_F , CK_G , COMBO_END };  // Cut      R3 F+G
+const uint16_t PROGMEM cmb19[] = { KC_R , KC_D , COMBO_END };  // ()       R1 R+D
+const uint16_t PROGMEM cmb20[] = { KC_D , KC_U , COMBO_END };  // []       R1 D+U
+const uint16_t PROGMEM cmb21[] = { KC_R , KC_U , COMBO_END };  // {}       R1 R+U
+const uint16_t PROGMEM cmb22[] = { KC_U , KC_L , COMBO_END };  // <>       R1 U+L
+const uint16_t PROGMEM cmb23[] = { CK_F , KC_C , COMBO_END };  // ->       R3 F+C
+const uint16_t PROGMEM cmb24[] = { CK_G , KC_C , COMBO_END };  // ::       R3 G+C
+const uint16_t PROGMEM cmb25[] = { CK_Y , CK_G , KC_C , COMBO_END };  // !=       R3 Y+G+C
+const uint16_t PROGMEM cmb26[] = { CK_F , CK_Y , KC_C , COMBO_END };  // ==       R3 F+Y+C
+const uint16_t PROGMEM cmb27[] = { KC_D , KC_U , KC_L , COMBO_END };  // >=       R1 D+U+L
+const uint16_t PROGMEM cmb28[] = { KC_R , KC_D , KC_U , COMBO_END };  // <=       R1 R+D+U
+const uint16_t PROGMEM cmb29[] = { CK_F , CK_G , KC_C , COMBO_END };  // &&       R3 F+G+C
+const uint16_t PROGMEM cmb30[] = { CK_F , CK_Y , CK_G , KC_C , COMBO_END };  // ||       R3 F+Y+G+C
+const uint16_t PROGMEM cmb31[] = { KC_R , KC_U , KC_L , COMBO_END };  // #include R1 R+U+L
 
 combo_t key_combos[COMBO_LENGTH] = {
     [CMB_DOT]    = COMBO_ACTION(cmb00),
@@ -377,40 +384,40 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
 
     switch (combo_index) {
         // PUNCTUATION — pulse on first key's position
-        case CMB_DOT:    tap_code(KC_DOT);         trigger_pulse(2,0); break;
+        case CMB_DOT:    tap_code(KC_DOT);         trigger_pulse(2,3); break;
         case CMB_COMMA:  tap_code(KC_COMM);        trigger_pulse(2,1); break;
         case CMB_APOS:   tap_code(KC_QUOT);        trigger_pulse(2,2); break;
-        case CMB_SEMI:   tap_code(KC_SCLN);        trigger_pulse(2,0); break;
+        case CMB_SEMI:   tap_code(KC_SCLN);        trigger_pulse(2,2); break;
         case CMB_COLON:  tap_code16(KC_COLN);       trigger_pulse(2,1); break;
-        case CMB_EXCL:   tap_code16(KC_EXLM);       trigger_pulse(1,0); break;
-        case CMB_QUES:   tap_code16(KC_QUES);        trigger_pulse(1,1); break;
-        case CMB_DQUOT:  tap_code16(KC_DQUO);       trigger_pulse(1,2); break;
-        case CMB_SLASH:  tap_code(KC_SLSH);        trigger_pulse(0,0); break;
-        case CMB_BSLASH: tap_code(KC_BSLS);        trigger_pulse(0,1); break;
+        case CMB_EXCL:   tap_code16(KC_EXLM);       trigger_pulse(2,2); break;
+        case CMB_QUES:   tap_code16(KC_QUES);        trigger_pulse(2,1); break;
+        case CMB_DQUOT:  tap_code16(KC_DQUO);       trigger_pulse(2,1); break;
+        case CMB_SLASH:  tap_code(KC_SLSH);        trigger_pulse(1,1); break;
+        case CMB_BSLASH: tap_code(KC_BSLS);        trigger_pulse(1,2); break;
 
         // EDITING
-        case CMB_TAB:    tap_code(KC_TAB);         trigger_pulse(1,0); break;
-        case CMB_ESC:    tap_code(KC_ESC);         trigger_pulse(1,0); break;
-        case CMB_DEL:    tap_code(KC_DEL);         trigger_pulse(2,0); break;
-        case CMB_CAPS:   tap_code(KC_CAPS);        trigger_pulse(0,0); break;
-        case CMB_SALL:   tap_code16(LCTL(KC_A));   trigger_pulse(1,2); break;
+        case CMB_TAB:    tap_code(KC_TAB);         trigger_pulse(2,1); break;
+        case CMB_ESC:    tap_code(KC_ESC);         trigger_pulse(2,1); break;
+        case CMB_DEL:    tap_code(KC_DEL);         trigger_pulse(2,1); break;
+        case CMB_CAPS:   tap_code(KC_CAPS);        trigger_pulse(1,1); break;
+        case CMB_SALL:   tap_code16(LCTL(KC_A));   trigger_pulse(3,1); break;
 
         // CLIPBOARD
         case CMB_UNDO:   tap_code16(LCTL(KC_Z));   trigger_pulse(3,1); break;
         case CMB_COPY:   tap_code16(LCTL(KC_C));   trigger_pulse(3,2); break;
-        case CMB_PASTE:  tap_code16(LCTL(KC_V));   trigger_pulse(3,0); break;
+        case CMB_PASTE:  tap_code16(LCTL(KC_V));   trigger_pulse(3,2); break;
         case CMB_CUT:    tap_code16(LCTL(KC_X));   trigger_pulse(3,1); break;
 
         // BRACKETS — cursor between
         case CMB_PAREN:
             send_string("()");
             tap_code(KC_LEFT);
-            trigger_pulse(0,2);
+            trigger_pulse(1,1);
             break;
         case CMB_BRACK:
             send_string("[]");
             tap_code(KC_LEFT);
-            trigger_pulse(0,3);
+            trigger_pulse(1,2);
             break;
         case CMB_BRACE:
             send_string("{}");
@@ -420,19 +427,19 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
         case CMB_ANGLE:
             send_string("<>");
             tap_code(KC_LEFT);
-            trigger_pulse(0,1);
+            trigger_pulse(1,3);
             break;
 
         // OPERATORS
-        case CMB_ARROW:  send_string("->");        trigger_pulse(2,0); break;
-        case CMB_DCOL:   send_string("::");        trigger_pulse(2,1); break;
-        case CMB_NEQ:    send_string("!=");        trigger_pulse(2,2); break;
-        case CMB_EEQ:    send_string("==");        trigger_pulse(2,1); break;
-        case CMB_GTE:    send_string(">=");        trigger_pulse(2,0); break;
-        case CMB_LTE:    send_string("<=");        trigger_pulse(2,2); break;
-        case CMB_AND:    send_string("&&");        trigger_pulse(2,1); break;
-        case CMB_OR:     send_string("||");        trigger_pulse(3,0); break;
-        case CMB_INC:    send_string("#include "); trigger_pulse(0,2); break;
+        case CMB_ARROW:  send_string("->");        trigger_pulse(3,1); break;
+        case CMB_DCOL:   send_string("::");        trigger_pulse(3,3); break;
+        case CMB_NEQ:    send_string("!=");        trigger_pulse(3,2); break;
+        case CMB_EEQ:    send_string("==");        trigger_pulse(3,1); break;
+        case CMB_GTE:    send_string(">=");        trigger_pulse(1,2); break;
+        case CMB_LTE:    send_string("<=");        trigger_pulse(1,1); break;
+        case CMB_AND:    send_string("&&");        trigger_pulse(3,1); break;
+        case CMB_OR:     send_string("||");        trigger_pulse(3,1); break;
+        case CMB_INC:    send_string("#include "); trigger_pulse(1,1); break;
     }
 }
 
