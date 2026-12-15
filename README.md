@@ -67,7 +67,7 @@ Numbers, F-keys, and accented characters. Activated by holding T4 (thumb key 4).
 
 #### NUM Layer — Combo Overlay
 
-Shows the base-layer combo positions overlaid on the NUM layout for reference.
+Shows where the base-layer chords sit on the NUM layout, grouped by row.
 
 ![NUM Combos](docs/layers/num_combos.svg)
 
