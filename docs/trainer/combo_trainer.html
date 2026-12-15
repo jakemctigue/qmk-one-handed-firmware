@@ -1162,17 +1162,17 @@
       // Thumb: Z=T1, Q=T5
       'z': { type: 'thumb', label: 'T1' },
       'q': { type: 'thumb', label: 'T5' },
-      // Punctuation combos
-      '.': { type: 'combo', combo: ['S', 'T'], positions: [{ row: 3, col: 1 }, { row: 3, col: 2 }] },
+      // Punctuation combos — single-row chords, cols 2-5 here (repo cols 1-4)
+      '.': { type: 'combo', combo: ['E', 'I'], positions: [{ row: 3, col: 4 }, { row: 3, col: 5 }] },
       ',': { type: 'combo', combo: ['T', 'H'], positions: [{ row: 3, col: 2 }, { row: 3, col: 3 }] },
       "'": { type: 'combo', combo: ['H', 'E'], positions: [{ row: 3, col: 3 }, { row: 3, col: 4 }] },
-      ';': { type: 'combo', combo: ['S', 'H'], positions: [{ row: 3, col: 1 }, { row: 3, col: 3 }] },
+      ';': { type: 'combo', combo: ['H', 'I'], positions: [{ row: 3, col: 3 }, { row: 3, col: 5 }] },
       ':': { type: 'combo', combo: ['T', 'E'], positions: [{ row: 3, col: 2 }, { row: 3, col: 4 }] },
-      '!': { type: 'combo', combo: ['N', 'R'], positions: [{ row: 2, col: 1 }, { row: 2, col: 2 }] },
-      '?': { type: 'combo', combo: ['R', 'D'], positions: [{ row: 2, col: 2 }, { row: 2, col: 3 }] },
-      '"': { type: 'combo', combo: ['D', 'U'], positions: [{ row: 2, col: 3 }, { row: 2, col: 4 }] },
-      '/': { type: 'combo', combo: ['P', 'B'], positions: [{ row: 1, col: 1 }, { row: 1, col: 2 }] },
-      '\\': { type: 'combo', combo: ['B', 'V'], positions: [{ row: 1, col: 2 }, { row: 1, col: 3 }] },
+      '!': { type: 'combo', combo: ['H', 'E', 'I'], positions: [{ row: 3, col: 3 }, { row: 3, col: 4 }, { row: 3, col: 5 }] },
+      '?': { type: 'combo', combo: ['T', 'I'], positions: [{ row: 3, col: 2 }, { row: 3, col: 5 }] },
+      '"': { type: 'combo', combo: ['T', 'H', 'E'], positions: [{ row: 3, col: 2 }, { row: 3, col: 3 }, { row: 3, col: 4 }] },
+      '/': { type: 'combo', combo: ['R', 'L'], positions: [{ row: 2, col: 2 }, { row: 2, col: 5 }] },
+      '\\': { type: 'combo', combo: ['D', 'L'], positions: [{ row: 2, col: 3 }, { row: 2, col: 5 }] },
       ' ': { type: 'thumb', label: 'T3' }
     };
 
@@ -1294,7 +1294,7 @@
       if (pos.type === 'thumb') return `<span class="pos">${pos.label}</span>`;
       if (pos.type === 'layer') return `<span class="layer-kp">${pos.hold}+R${pos.row}C${pos.col}</span>`;
       if (pos.type === 'single') return `<span class="pos">R${pos.row}·C${pos.col}</span>`;
-      if (pos.type === 'combo') return `<span class="combo-kp">${pos.combo[0]}+${pos.combo[1]}</span>`;
+      if (pos.type === 'combo') return `<span class="combo-kp">${pos.combo.join('+')}</span>`;
       return '';
     }
 
