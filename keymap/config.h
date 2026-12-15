@@ -8,6 +8,7 @@
 #define TAPPING_TERM             200
 #define COMBO_TERM               35
 #define COMBO_ONLY_FROM_LAYER    0
+#define COMBO_SHOULD_TRIGGER     // chords fire only while BASE is the active layer
 #define PERMISSIVE_HOLD
 
 // ─── Split keyboard ───────────────────────────────────────────
@@ -25,7 +26,7 @@
 
 // ─── Layer state ──────────────────────────────────────────────
 #define LAYER_STATE_8BIT
-// We have 9 layers (BASE, NUM, SYM, NAV, CFG, CAT, GAME, NUMPAD, WIN).
+// We have 7 layers (BASE, NUM, SYM, NAV, CFG, CAT, GAME).
 // QMK's default DYNAMIC_KEYMAP_LAYER_COUNT is 4-8; raise it for headroom.
 #define DYNAMIC_KEYMAP_LAYER_COUNT 10
 

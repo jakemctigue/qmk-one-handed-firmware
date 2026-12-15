@@ -86,8 +86,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     LGUI_T(KC_M), LALT_T(KC_F), LCTL_T(KC_Y), LSFT_T(KC_G), KC_C, KC_W,
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-    KC_MUTE, KC_NO,
 
     KC_Z,    KC_ENT,  LT(_NUM,KC_SPC), LT(_SYM,KC_BSPC), KC_Q,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
@@ -112,8 +112,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_ASTR, KC_MINS,
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-    KC_MUTE, KC_NO,
 
     KC_0,    KC_TRNS, KC_TRNS, KC_TRNS, MO(_NAV),
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
@@ -138,8 +138,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_QUES, KC_UNDS, KC_PLUS, KC_LCBR, KC_RCBR, KC_PIPE,
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-    KC_MUTE, KC_NO,
 
     KC_LGUI, KC_LALT, KC_LCTL, MO(_NAV), KC_TRNS,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
@@ -164,8 +164,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, MO(_CFG),KC_CAPS,
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-    KC_MUTE, KC_NO,
 
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
@@ -185,8 +185,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_F9,   KC_F10,  KC_F11,  KC_F12,  CK_GAMETOG, CK_CATTOG,
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-    KC_MUTE, KC_NO,
 
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
@@ -207,8 +207,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
 
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   CK_CATTOG,
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-    KC_MUTE, KC_NO,
 
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
     KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
@@ -235,8 +235,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,     KC_NO,     KC_NO,     KC_NO,     KC_NO,     KC_NO,
 
     KC_LCTL,   TD(TDX_Z), TD(TDX_X), KC_C,      KC_V,      TD(TDX_Y),
+    CK_ENC,  KC_NO,   // encoder press (left), encoder press (right)
     KC_NO,     KC_NO,     KC_NO,     KC_NO,     KC_NO,     KC_NO,
-    KC_MUTE,   KC_NO,
 
     CK_GAMETOG, KC_LALT,  KC_SPC,    KC_ENT,    KC_BSPC,
     KC_NO,     KC_NO,     KC_NO,     KC_NO,     KC_NO
@@ -375,6 +375,15 @@ combo_t key_combos[COMBO_LENGTH] = {
     [CMB_OR]     = COMBO_ACTION(cmb30),
     [CMB_INC]    = COMBO_ACTION(cmb31),
 };
+
+// ============================================================
+//  Chords fire only on BASE. COMBO_ONLY_FROM_LAYER reads chord keys
+//  from BASE on every layer, so without this gate WASD on the GAME
+//  layer (physical T H E I) would fire punctuation chords.
+// ============================================================
+bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
+    return get_highest_layer(layer_state | default_layer_state) == _BASE;
+}
 
 // ============================================================
 //  Combo event handler — fires output + triggers LED pulse

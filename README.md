@@ -13,7 +13,7 @@ This firmware turns a single Sofle Choc half into a fully functional keyboard th
 - **Cat-lock** — hold Ctrl+Alt+Shift for 500ms to lock all keys (pet-proof)
 - **RGB matrix** — per-layer color theming with 50ms magenta pulse on combo triggers
 - **OLED** — 32×128 rotated display with per-layer bitmaps and WPM counter
-- **Encoder** — per-layer mapping (volume, page, arrows, scroll, RGB brightness)
+- **Encoder** — per-layer turn mapping (volume, page, arrows, scroll, RGB brightness); press = Mute on BASE, Enter on NUM, Tab on SYM, middle-click on NAV, RGB on/off on CFG; hold 500ms to leave GAME
 
 ## Hardware
 
@@ -39,7 +39,8 @@ All source files live in [`keymap/`](keymap/):
 |---------|-------|---------|
 | `TAPPING_TERM` | 200ms | Hold/tap threshold |
 | `COMBO_TERM` | 35ms | Window for combo key presses |
-| `COMBO_ONLY_FROM_LAYER` | 0 (BASE) | Combos only fire from the base layer |
+| `COMBO_ONLY_FROM_LAYER` | 0 (BASE) | Chord keys are read from the base layer |
+| `COMBO_SHOULD_TRIGGER` | on | Chords fire only while BASE is active (not on NUM, SYM, GAME, …) |
 | `RGB_MATRIX_TIMEOUT` | 7,200,000ms (2h) | Auto-off after 2 hours |
 | `DYNAMIC_KEYMAP_LAYER_COUNT` | 10 | Max layers |
 
@@ -138,7 +139,7 @@ Full gaming layer with WASD movement, SOCD, and tap-dance F-keys.
 - **WASD diamond**: Movement keys with last-input-priority SOCD on W/S, A/D, Q/E pairs
 - **Number row + R/T/F/G/Z/X/Y**: Tap dance — single tap = letter/number, double tap = F-key
 - **Entry**: Hold Q+W+E for 500ms (works from any layer)
-- **Exit**: Hold encoder for 500ms, or press CK_GAMETOG (T1 thumb)
+- **Exit**: Hold the encoder button for 500ms, or press CK_GAMETOG (T1 thumb)
 - **Encoder**: Volume control
 
 RGB: Gradient purple base with burnt-yellow WASD, burnt-orange ring, ice-white numbers, deep-purple mods
@@ -186,7 +187,7 @@ Open the file directly in any modern browser — no build step or server require
 Place the `keymap/` contents in your QMK keymap directory:
 
 ```
-qmk_firmware/keyboards/sofle_choc/keymaps/one-handed/
+qmk_firmware/keyboards/sofle_choc/keymaps/one_handed/
 ├── keymap.c
 ├── config.h
 └── rules.mk
@@ -195,17 +196,17 @@ qmk_firmware/keyboards/sofle_choc/keymaps/one-handed/
 Compile and flash:
 
 ```bash
-qmk compile -kb sofle_choc -km one-handed
-qmk flash -kb sofle_choc -km one-handed
+qmk compile -kb sofle_choc -km one_handed
+qmk flash -kb sofle_choc -km one_handed
 ```
 
-The `rules.mk` includes `CONVERT_TO = promicro_rp2040` for automatic controller conversion. The build produces `sofle_choc_one-handed.uf2`.
+The `rules.mk` includes `CONVERT_TO = promicro_rp2040` for automatic controller conversion. The build produces `sofle_choc_one_handed.uf2`.
 
 To flash by hand: double-tap the controller's reset button (or hold BOOT while plugging in) so it mounts as a USB drive named `RPI-RP2`, then copy the `.uf2` file onto it. The board reboots with the new firmware.
 
 ## Notes
 
-- `TAP_DANCE_ENABLE` is set to `no` in `rules.mk` (disabled during debugging). Set to `yes` to enable the 12 tap-dance entries on the GAME layer.
+- `TAP_DANCE_ENABLE` is `yes`: the 12 GAME-layer keys give their F-key on a double tap.
 - `VIA_ENABLE` and `VIAL_ENABLE` are both `no` — this keymap is source-code-only.
 - The right half of every layer is filled with `KC_NO` since only the left half is used.
 - `SPLIT_KEYBOARD = yes` is retained for electrical compatibility.
