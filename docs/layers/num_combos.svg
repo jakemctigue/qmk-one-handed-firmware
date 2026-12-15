@@ -2,7 +2,7 @@
 <rect width="1000" height="560" fill="#0d1117"/>
 <text x="500" y="28" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#ffa726" letter-spacing="2">_NUM LAYER — BASE CHORD POSITIONS</text>
 <text x="500" y="46" text-anchor="middle" font-family="monospace" font-size="10" fill="#8899aa">Large label = NUM output · small label = BASE key · coloured keys = chord keys (one row each, columns 1-4, none on row 0)</text>
-<text x="500" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#8899aa">COMBO_ONLY_FROM_LAYER=0: chords are read from the BASE keys at these positions</text>
+<text x="500" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="#8899aa">Reference only: chords fire on BASE, not while NUM is held</text>
 <text x="79.0" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c0</text>
 <text x="145.0" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c1</text>
 <text x="211.0" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#607d8b">c2</text>

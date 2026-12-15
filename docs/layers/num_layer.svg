@@ -131,5 +131,5 @@
 <rect x="28" y="555" width="10" height="10" rx="2" fill="#ffb74d"/>
 <text x="43" y="560.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#ffb74d">ACCENT  </text>
 <text x="116" y="560.5" dominant-baseline="middle" font-family="monospace" font-size="8.5" fill="#556688">` ~ - = (edge positions)</text>
-<text x="28" y="578" font-family="monospace" font-size="7.5" fill="#334466">Chords are read from _BASE keys (COMBO_ONLY_FROM_LAYER=0) — see num_combos.svg for their positions</text>
+<text x="28" y="578" font-family="monospace" font-size="7.5" fill="#334466">Chords do not fire on _NUM: they fire only while _BASE is active (combo_should_trigger)</text>
 </svg>

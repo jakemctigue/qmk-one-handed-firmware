@@ -1,8 +1,9 @@
 # Sofle Choc Maltron-B — rules.mk
 # Pro Micro RP2040 build target
 
-# Convert this build for Pro Micro RP2040
-CONVERT_TO          = promicro_rp2040
+# Convert this build for Pro Micro RP2040 (sparkfun_pm2040 = the pin map the
+# old promicro_rp2040 option used)
+CONVERT_TO          = sparkfun_pm2040
 
 # Split keyboard
 SPLIT_KEYBOARD      = yes
@@ -32,8 +33,8 @@ LTO_ENABLE          = yes
 WPM_ENABLE          = yes
 
 # ─── DISABLED FEATURES ───────────────────────────────────
-# Tap dance was removed during debugging — re-enable only if needed
-TAP_DANCE_ENABLE    = no
+# Tap dance — 12 double-tap entries on the GAME layer
+TAP_DANCE_ENABLE    = yes
 
 # Vial / Via — explicitly disabled. The vial-qmk fork may still try to
 # compile vial.c if these are not set. Both lines required.
